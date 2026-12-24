@@ -1,0 +1,1134 @@
+{
+  "10011": {
+    "autoTop": 0.001,
+    "autoBottom": 0.999
+  },
+  "10003": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.998
+  },
+  "10000": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "10010": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9971
+  },
+  "10005": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "10008": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "10002": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "10001": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "10009": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "10006": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "10007": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.9932
+  },
+  "10004": {
+    "autoTop": 0.0043,
+    "autoBottom": 0.9903
+  },
+  "13005": {
+    "autoTop": 0.001,
+    "autoBottom": 0.998
+  },
+  "13000": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9941
+  },
+  "13007": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.998
+  },
+  "13006": {
+    "autoTop": 0.002,
+    "autoBottom": 0.9814
+  },
+  "13003": {
+    "autoTop": 0.002,
+    "autoBottom": 0.9771
+  },
+  "13008": {
+    "autoTop": 0.001,
+    "autoBottom": 0.998
+  },
+  "13004": {
+    "autoTop": 0.001,
+    "autoBottom": 1.0
+  },
+  "13002": {
+    "autoTop": 0.0129,
+    "autoBottom": 0.9928
+  },
+  "10013": {
+    "autoTop": 0.001,
+    "autoBottom": 1.0
+  },
+  "10012": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "13001": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "13009": {
+    "autoTop": 0.0033,
+    "autoBottom": 0.9911
+  },
+  "16000": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "13010": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "16002": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "23000": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9971
+  },
+  "16003": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9964
+  },
+  "16001": {
+    "autoTop": 0.002,
+    "autoBottom": 0.998
+  },
+  "20002": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9959
+  },
+  "20000": {
+    "autoTop": 0.0021,
+    "autoBottom": 1.0
+  },
+  "20001": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "16004": {
+    "autoTop": 0.0078,
+    "autoBottom": 1.0
+  },
+  "23002": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9622
+  },
+  "23001": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "23005": {
+    "autoTop": 0.002,
+    "autoBottom": 1.0
+  },
+  "23003": {
+    "autoTop": 0.0029,
+    "autoBottom": 1.0
+  },
+  "23004": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "26000": {
+    "autoTop": 0.001,
+    "autoBottom": 0.999
+  },
+  "26005": {
+    "autoTop": 0.0,
+    "autoBottom": 1.0
+  },
+  "26002": {
+    "autoTop": 0.001,
+    "autoBottom": 0.9941
+  },
+  "26001": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9971
+  },
+  "26003": {
+    "autoTop": 0.002,
+    "autoBottom": 1.0
+  },
+  "26004": {
+    "autoTop": 0.001,
+    "autoBottom": 1.0
+  },
+  "10014": {
+    "autoTop": 0.0027,
+    "autoBottom": 1.0
+  },
+  "20003": {
+    "autoTop": 0.0013,
+    "autoBottom": 0.998
+  },
+  "23006": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.999
+  },
+  "10015": {
+    "autoTop": 0.001,
+    "autoBottom": 0.999
+  },
+  "10017": {
+    "autoTop": 0.0115,
+    "autoBottom": 0.9833
+  },
+  "10018": {
+    "autoTop": 0.0046,
+    "autoBottom": 0.9963
+  },
+  "10016": {
+    "autoTop": 0.0068,
+    "autoBottom": 0.999
+  },
+  "26006": {
+    "autoTop": 0.0,
+    "autoBottom": 0.996
+  },
+  "13011": {
+    "autoTop": 0.004,
+    "autoBottom": 0.999
+  },
+  "23007": {
+    "autoTop": 0.003,
+    "autoBottom": 0.9985
+  },
+  "10019": {
+    "autoTop": 0.0009,
+    "autoBottom": 1.0
+  },
+  "10020": {
+    "autoTop": 0.0153,
+    "autoBottom": 0.9617
+  },
+  "20004": {
+    "autoTop": 0.001,
+    "autoBottom": 0.999
+  },
+  "10021": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9983
+  },
+  "16005": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "10022": {
+    "autoTop": 0.0044,
+    "autoBottom": 0.9849
+  },
+  "20005": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9967
+  },
+  "16006": {
+    "autoTop": 0.0059,
+    "autoBottom": 0.9988
+  },
+  "13012": {
+    "autoTop": 0.0017,
+    "autoBottom": 0.9992
+  },
+  "10026": {
+    "autoTop": 0.001,
+    "autoBottom": 0.999
+  },
+  "10024": {
+    "autoTop": 0.0027,
+    "autoBottom": 0.9991
+  },
+  "10023": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20006": {
+    "autoTop": 0.001,
+    "autoBottom": 1.0
+  },
+  "10029": {
+    "autoTop": 0.001,
+    "autoBottom": 1.0
+  },
+  "10028": {
+    "autoTop": 0.0008,
+    "autoBottom": 1.0
+  },
+  "10027": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "23008": {
+    "autoTop": 0.0016,
+    "autoBottom": 1.0
+  },
+  "20008": {
+    "autoTop": 0.0033,
+    "autoBottom": 0.9992
+  },
+  "20007": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20009": {
+    "autoTop": 0.0027,
+    "autoBottom": 0.9982
+  },
+  "20010": {
+    "autoTop": 0.0025,
+    "autoBottom": 0.9992
+  },
+  "20011": {
+    "autoTop": 0.0017,
+    "autoBottom": 0.9983
+  },
+  "16007": {
+    "autoTop": 0.0022,
+    "autoBottom": 0.9993
+  },
+  "10031": {
+    "autoTop": 0.0046,
+    "autoBottom": 0.9985
+  },
+  "10032": {
+    "autoTop": 0.0017,
+    "autoBottom": 0.9983
+  },
+  "10030": {
+    "autoTop": 0.0022,
+    "autoBottom": 0.9993
+  },
+  "10033": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9985
+  },
+  "20012": {
+    "autoTop": 0.0008,
+    "autoBottom": 1.0
+  },
+  "16008": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.999
+  },
+  "20013": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10037": {
+    "autoTop": 0.0008,
+    "autoBottom": 1.0
+  },
+  "10035": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.996
+  },
+  "10034": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "10036": {
+    "autoTop": 0.0008,
+    "autoBottom": 1.0
+  },
+  "10038": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20015": {
+    "autoTop": 0.0171,
+    "autoBottom": 0.996
+  },
+  "20014": {
+    "autoTop": 0.0009,
+    "autoBottom": 1.0
+  },
+  "10039": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9983
+  },
+  "20016": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9982
+  },
+  "16009": {
+    "autoTop": 0.001,
+    "autoBottom": 0.999
+  },
+  "10040": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9991
+  },
+  "10041": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9992
+  },
+  "20017": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9976
+  },
+  "10042": {
+    "autoTop": 0.0007,
+    "autoBottom": 0.9993
+  },
+  "10044": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9874
+  },
+  "10045": {
+    "autoTop": 0.0018,
+    "autoBottom": 0.9991
+  },
+  "26008": {
+    "autoTop": 0.0066,
+    "autoBottom": 0.9992
+  },
+  "26007": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9992
+  },
+  "10046": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "10043": {
+    "autoTop": 0.0007,
+    "autoBottom": 0.9987
+  },
+  "10048": {
+    "autoTop": 0.0022,
+    "autoBottom": 0.9993
+  },
+  "20018": {
+    "autoTop": 0.0043,
+    "autoBottom": 0.9989
+  },
+  "10047": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9992
+  },
+  "10049": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "10050": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.999
+  },
+  "10052": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10055": {
+    "autoTop": 0.001,
+    "autoBottom": 1.0
+  },
+  "20020": {
+    "autoTop": 0.0025,
+    "autoBottom": 0.9992
+  },
+  "10051": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9993
+  },
+  "16010": {
+    "autoTop": 0.0038,
+    "autoBottom": 0.9991
+  },
+  "20019": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9992
+  },
+  "10053": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10054": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9992
+  },
+  "16011": {
+    "autoTop": 0.0034,
+    "autoBottom": 0.9993
+  },
+  "10056": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9991
+  },
+  "20021": {
+    "autoTop": 0.0036,
+    "autoBottom": 0.9991
+  },
+  "10057": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20023": {
+    "autoTop": 0.004,
+    "autoBottom": 0.9992
+  },
+  "16012": {
+    "autoTop": 0.0054,
+    "autoBottom": 0.9991
+  },
+  "10062": {
+    "autoTop": 0.0029,
+    "autoBottom": 1.0
+  },
+  "10059": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9993
+  },
+  "10061": {
+    "autoTop": 0.0014,
+    "autoBottom": 0.9993
+  },
+  "20022": {
+    "autoTop": 0.0024,
+    "autoBottom": 0.9992
+  },
+  "10060": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9991
+  },
+  "10058": {
+    "autoTop": 0.003,
+    "autoBottom": 0.9977
+  },
+  "10064": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9984
+  },
+  "20024": {
+    "autoTop": 0.0051,
+    "autoBottom": 0.9992
+  },
+  "10063": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20025": {
+    "autoTop": 0.0034,
+    "autoBottom": 0.9991
+  },
+  "10065": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10066": {
+    "autoTop": 0.0034,
+    "autoBottom": 0.9983
+  },
+  "10069": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9992
+  },
+  "26009": {
+    "autoTop": 0.0028,
+    "autoBottom": 0.9991
+  },
+  "10068": {
+    "autoTop": 0.003,
+    "autoBottom": 0.999
+  },
+  "10067": {
+    "autoTop": 0.0007,
+    "autoBottom": 0.9993
+  },
+  "10070": {
+    "autoTop": 0.0007,
+    "autoBottom": 0.9993
+  },
+  "20026": {
+    "autoTop": 0.0024,
+    "autoBottom": 0.9992
+  },
+  "10072": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10071": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "26010": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9991
+  },
+  "20027": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9992
+  },
+  "20028": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10073": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9985
+  },
+  "16013": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9991
+  },
+  "10075": {
+    "autoTop": 0.0011,
+    "autoBottom": 0.9989
+  },
+  "10074": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9985
+  },
+  "13013": {
+    "autoTop": 0.0065,
+    "autoBottom": 0.9978
+  },
+  "20029": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9991
+  },
+  "10078": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9992
+  },
+  "10077": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9992
+  },
+  "10076": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9992
+  },
+  "10079": {
+    "autoTop": 0.0026,
+    "autoBottom": 0.9982
+  },
+  "20030": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "20031": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "26011": {
+    "autoTop": 0.0034,
+    "autoBottom": 0.9991
+  },
+  "10081": {
+    "autoTop": 0.0033,
+    "autoBottom": 0.9992
+  },
+  "10082": {
+    "autoTop": 0.003,
+    "autoBottom": 1.0
+  },
+  "10083": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9992
+  },
+  "10084": {
+    "autoTop": 0.0025,
+    "autoBottom": 0.9992
+  },
+  "10087": {
+    "autoTop": 0.0064,
+    "autoBottom": 0.996
+  },
+  "10085": {
+    "autoTop": 0.0017,
+    "autoBottom": 0.9991
+  },
+  "20032": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9984
+  },
+  "16014": {
+    "autoTop": 0.0019,
+    "autoBottom": 1.0
+  },
+  "10086": {
+    "autoTop": 0.0054,
+    "autoBottom": 0.9961
+  },
+  "20033": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9993
+  },
+  "10088": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9992
+  },
+  "10089": {
+    "autoTop": 0.0037,
+    "autoBottom": 0.9993
+  },
+  "10090": {
+    "autoTop": 0.0015,
+    "autoBottom": 1.0
+  },
+  "20035": {
+    "autoTop": 0.003,
+    "autoBottom": 1.0
+  },
+  "20034": {
+    "autoTop": 0.0014,
+    "autoBottom": 0.9993
+  },
+  "16015": {
+    "autoTop": 0.0038,
+    "autoBottom": 0.9992
+  },
+  "10091": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.9993
+  },
+  "10093": {
+    "autoTop": 0.0041,
+    "autoBottom": 0.9943
+  },
+  "10092": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "10094": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "20036": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9991
+  },
+  "10095": {
+    "autoTop": 0.0045,
+    "autoBottom": 0.9991
+  },
+  "20037": {
+    "autoTop": 0.0047,
+    "autoBottom": 0.9972
+  },
+  "10096": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9984
+  },
+  "26012": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.9956
+  },
+  "10097": {
+    "autoTop": 0.0015,
+    "autoBottom": 0.9985
+  },
+  "10098": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9981
+  },
+  "10099": {
+    "autoTop": 0.0009,
+    "autoBottom": 0.9981
+  },
+  "26013": {
+    "autoTop": 0.0041,
+    "autoBottom": 0.9986
+  },
+  "10100": {
+    "autoTop": 0.0053,
+    "autoBottom": 0.9974
+  },
+  "10101": {
+    "autoTop": 0.0037,
+    "autoBottom": 0.9971
+  },
+  "20039": {
+    "autoTop": 0.0017,
+    "autoBottom": 0.9991
+  },
+  "10102": {
+    "autoTop": 0.0046,
+    "autoBottom": 0.996
+  },
+  "10104": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9992
+  },
+  "10103": {
+    "autoTop": 0.0042,
+    "autoBottom": 0.9988
+  },
+  "20038": {
+    "autoTop": 0.0037,
+    "autoBottom": 0.9976
+  },
+  "10105": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9969
+  },
+  "10106": {
+    "autoTop": 0.0047,
+    "autoBottom": 0.9969
+  },
+  "20040": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9992
+  },
+  "10107": {
+    "autoTop": 0.0094,
+    "autoBottom": 0.9984
+  },
+  "10108": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9992
+  },
+  "10109": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9969
+  },
+  "16016": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9984
+  },
+  "10111": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9977
+  },
+  "10112": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20041": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9992
+  },
+  "10110": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "26014": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20042": {
+    "autoTop": 0.0018,
+    "autoBottom": 0.9991
+  },
+  "10113": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9984
+  },
+  "10114": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9969
+  },
+  "20044": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9992
+  },
+  "20043": {
+    "autoTop": 0.0042,
+    "autoBottom": 0.9992
+  },
+  "10115": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "10116": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "16017": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9961
+  },
+  "10117": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10118": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20045": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9992
+  },
+  "20046": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "10119": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9992
+  },
+  "10120": {
+    "autoTop": 0.0049,
+    "autoBottom": 0.9992
+  },
+  "10121": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "20047": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "10123": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9961
+  },
+  "13014": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9969
+  },
+  "10124": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9969
+  },
+  "26015": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9961
+  },
+  "10122": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9969
+  },
+  "20048": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9961
+  },
+  "10125": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9969
+  },
+  "10126": {
+    "autoTop": 0.0016,
+    "autoBottom": 1.0
+  },
+  "20049": {
+    "autoTop": 0.0055,
+    "autoBottom": 0.9984
+  },
+  "10127": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9961
+  },
+  "10128": {
+    "autoTop": 0.0047,
+    "autoBottom": 0.9969
+  },
+  "20050": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "20051": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9984
+  },
+  "10129": {
+    "autoTop": 0.0031,
+    "autoBottom": 0.9977
+  },
+  "10130": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9969
+  },
+  "16018": {
+    "autoTop": 0.0023,
+    "autoBottom": 1.0
+  },
+  "10131": {
+    "autoTop": 0.0017,
+    "autoBottom": 0.9991
+  },
+  "20052": {
+    "autoTop": 0.0029,
+    "autoBottom": 0.9981
+  },
+  "20053": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9961
+  },
+  "10132": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9977
+  },
+  "10133": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9977
+  },
+  "16019": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9977
+  },
+  "10135": {
+    "autoTop": 0.0034,
+    "autoBottom": 0.9975
+  },
+  "10136": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9969
+  },
+  "10134": {
+    "autoTop": 0.0032,
+    "autoBottom": 0.996
+  },
+  "20054": {
+    "autoTop": 0.0028,
+    "autoBottom": 0.9982
+  },
+  "10138": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9977
+  },
+  "10137": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9969
+  },
+  "20057": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9992
+  },
+  "20055": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9961
+  },
+  "20056": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9961
+  },
+  "10139": {
+    "autoTop": 0.0023,
+    "autoBottom": 1.0
+  },
+  "10140": {
+    "autoTop": 0.0035,
+    "autoBottom": 0.9991
+  },
+  "20058": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9992
+  },
+  "10141": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9992
+  },
+  "16020": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "20059": {
+    "autoTop": 0.0008,
+    "autoBottom": 1.0
+  },
+  "10142": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9977
+  },
+  "10143": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9977
+  },
+  "10145": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "10147": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9969
+  },
+  "10146": {
+    "autoTop": 0.0039,
+    "autoBottom": 0.9992
+  },
+  "26016": {
+    "autoTop": 0.0047,
+    "autoBottom": 0.9977
+  },
+  "10148": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9977
+  },
+  "20060": {
+    "autoTop": 0.0055,
+    "autoBottom": 0.9984
+  },
+  "10149": {
+    "autoTop": 0.0008,
+    "autoBottom": 0.9984
+  },
+  "10150": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9992
+  },
+  "10151": {
+    "autoTop": 0.0036,
+    "autoBottom": 0.9974
+  },
+  "20061": {
+    "autoTop": 0.0125,
+    "autoBottom": 0.9984
+  },
+  "10152": {
+    "autoTop": 0.0023,
+    "autoBottom": 0.9984
+  },
+  "10153": {
+    "autoTop": 0.0016,
+    "autoBottom": 0.9984
+  },
+  "20062": {
+    "autoTop": 0.0005,
+    "autoBottom": 0.9964
+  },
+  "26017": {
+    "autoTop": 0.0036,
+    "autoBottom": 0.9974
+  },
+  "20063": {
+    "autoTop": 0.0012,
+    "autoBottom": 0.9984
+  },
+  "10154": {
+    "autoTop": 0.0026,
+    "autoBottom": 0.9969
+  },
+  "10155": {
+    "autoTop": 0.0021,
+    "autoBottom": 0.9984
+  },
+  "20064": {
+    "autoTop": 0.0,
+    "autoBottom": 0.9969
+  },
+  "10156": {
+    "autoTop": 0.0,
+    "autoBottom": 0.999
+  },
+  "20065": {
+    "autoTop": 0.0036,
+    "autoBottom": 0.9969
+  }
+}

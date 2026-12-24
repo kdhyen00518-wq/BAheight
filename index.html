@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>키보토스 키 비교</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --stage-bg: #ffffff;
+      --stage-bg-alpha: rgba(255, 255, 255, 0.9);
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --grid-minor: rgba(17, 24, 39, 0.06);
+      --grid-major: rgba(17, 24, 39, 0.14);
+      --floor: #111827;
+      --guide-line: rgba(37, 99, 235, 0.32);
+    }
+
+    body.dark {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --stage-bg: #14171f;
+      --stage-bg-alpha: rgba(20, 23, 31, 0.9);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #272c38;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --grid-minor: rgba(255, 255, 255, 0.05);
+      --grid-major: rgba(255, 255, 255, 0.14);
+      --floor: #e5e7eb;
+      --guide-line: rgba(56, 189, 248, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span { color: var(--accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .btn {
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--muted); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; border-color: var(--accent); }
+    .btn-ghost { border-color: transparent; background: transparent; color: var(--muted); }
+    .btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--border); }
+
+    .range-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .range-wrap input[type="range"] { width: 100px; accent-color: var(--accent); }
+
+    .check-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .stats strong { color: var(--text); }
+
+    /* ================= 머그샷 스테이지 ================= */
+    .stage-outer {
+      position: relative;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .ruler-axis {
+      position: absolute;
+      left: 0;
+      top: 96px;
+      width: 54px;
+      pointer-events: none;
+      z-index: 300;
+      background: linear-gradient(90deg, var(--stage-bg) 78%, transparent 100%);
+    }
+    .axis-label {
+      position: absolute;
+      right: 10px;
+      transform: translateY(50%);
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .axis-label.zero { font-weight: 700; color: var(--text); }
+
+    .stage-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      width: 100%;
+    }
+
+    .stage-inner {
+      position: relative;
+      padding-top: 96px;
+      padding-bottom: 112px;
+      padding-left: 96px;
+      padding-right: 68px;
+      min-width: 100%;
+    }
+
+    .ruler-area {
+      position: relative;
+      width: 100%;
+      border-bottom: 2px solid var(--floor);
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .grid-line {
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      border-top: 1px dashed var(--grid-minor);
+    }
+    .grid-line.major { border-top: 1px solid var(--grid-major); }
+
+    .lineup-row {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      z-index: 2;
+    }
+
+    /* 캐릭터 슬롯: z-index는 실제 레이어 순서를 유지 */
+    .char-slot {
+      position: relative;
+      height: 0;
+      flex-shrink: 0;
+    }
+
+    .char-img, .char-svg {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: none;
+      max-height: none;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: filter 0.15s;
+    }
+    .char-slot:hover .char-img,
+    .char-slot:hover .char-svg {
+      filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.25));
+    }
+
+    .head-marker {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .head-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--stage-bg-alpha);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+    .head-tick {
+      width: 44px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .full-guide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed var(--guide-line);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .char-label {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: max-content;
+      min-width: 110px;
+      background: var(--stage-bg-alpha);
+      padding: 3px 7px;
+      border-radius: 7px;
+      z-index: 15;
+    }
+    .char-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      max-width: 150px;
+      margin: 0 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .char-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+      opacity: 0;
+      transition: opacity 0.12s;
+      pointer-events: none;
+    }
+    .char-slot:hover .char-actions,
+    .char-slot:focus-within .char-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.67rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+    .calibrated-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 3px;
+    }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    /* ================= 하단 선택 패널 ================= */
+    .sub-tabs {
+      display: flex;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .sub-tab {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 2px 10px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .sub-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 7px;
+      max-height: 330px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding-right: 4px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.1s;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .chip img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .chip-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+    .chip-icon-box svg { max-width: 100%; max-height: 100%; }
+    .chip-meta { overflow: hidden; }
+    .chip-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chip-sub { font-size: 0.7rem; color: var(--muted); }
+
+    .obj-cat-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+    .obj-cat-title:first-child { margin-top: 0; }
+
+    .group-row {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .group-row:last-child { border-bottom: none; }
+    .group-badge {
+      flex: 0 0 96px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .group-badge span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .group-list { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; }
+
+    /* ================= 기준선 보정 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-head h2 { font-size: 1rem; font-weight: 800; }
+    .modal-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+
+    .cal-stage {
+      background-image:
+        linear-gradient(45deg, var(--border) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--border) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--border) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--border) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+      user-select: none;
+    }
+    .cal-img-wrap {
+      position: relative;
+      height: 100%;
+      display: inline-block;
+      touch-action: none;
+    }
+    .cal-img-wrap img { height: 100%; width: auto; display: block; pointer-events: none; }
+    .cal-line {
+      position: absolute;
+      left: -60px;
+      right: -60px;
+      height: 18px;
+      transform: translateY(-50%);
+      cursor: ns-resize;
+      display: flex;
+      align-items: center;
+      z-index: 5;
+    }
+    .cal-line::before { content: ""; width: 100%; height: 2px; }
+    .cal-line.top::before { background: #ef4444; }
+    .cal-line.bottom::before { background: #2563eb; }
+    .cal-tag {
+      position: absolute;
+      right: 0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .cal-line.top .cal-tag { background: #ef4444; transform: translateY(-11px); }
+    .cal-line.bottom .cal-tag { background: #2563eb; transform: translateY(11px); }
+
+    .cal-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.8rem;
+    }
+    .cal-sliders label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+    .cal-sliders input[type="range"] { width: 100%; }
+
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">KIVOTOS <span>HEIGHT</span></div>
+    <div class="header-actions">
+      <div class="seg" id="mainTabSeg">
+        <button class="active" data-tab="mugshot">머그샷 비교</button>
+        <button data-tab="group">키별 모아보기</button>
+      </div>
+      <button class="btn" id="btnTheme">다크 모드</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="dataError" class="error-banner hidden">
+      <strong>students.js 파일을 찾을 수 없습니다.</strong>
+      같은 폴더에서 <code>python fetch_students.py</code>를 먼저 실행한 뒤 새로고침해 주세요.
+    </div>
+
+    <section id="tab-mugshot">
+      <div class="card">
+        <div class="toolbar">
+          <div class="row">
+            <div class="seg" id="alignSeg" title="여유 공간이 있을 때의 정렬 방식 (넘칠 경우 자동 왼쪽 스크롤)">
+              <button data-align="center">중앙 정렬</button>
+              <button class="active" data-align="even">균등 분할</button>
+              <button data-align="left">왼쪽 정렬</button>
+            </div>
+
+            <label class="range-wrap" title="캐릭터 간격 조절 (왼쪽/중앙 정렬 및 스크롤 시 적용)">
+              간격
+              <input type="range" id="spacingSlider" min="80" max="420" value="210" />
+            </label>
+
+            <label class="check-wrap">
+              <input type="checkbox" id="chkGuides" />
+              키 비교선
+            </label>
+          </div>
+
+          <div class="row">
+            <button class="btn" id="btnSortAsc">키 순</button>
+            <button class="btn" id="btnRandom">랜덤 5</button>
+            <button class="btn" id="btnShortest">최단신 5</button>
+            <button class="btn" id="btnTallest">최장신 5</button>
+            <button class="btn btn-ghost" id="btnExportCal" title="전체 보정값 JSON 백업">보정 저장</button>
+            <button class="btn btn-ghost" id="btnImportCal" title="calibrations.json 불러오기">불러오기</button>
+            <input type="file" id="importCalFile" accept="application/json" class="hidden" />
+            <button class="btn btn-primary" id="btnSaveImg" title="현재 비교 화면을 PNG로 저장 (왼쪽 정렬 시 캐릭터 폭에 맞춰 자동 자르기)">이미지 저장</button>
+            <button class="btn" id="btnClear">비우기</button>
+          </div>
+        </div>
+        <div class="stats" id="statsBar">아래에서 학생이나 오브젝트를 선택해 비교해 보세요. 캐릭터에 마우스를 올리면 좌우 이동 · 앞/뒤 레이어 · 보정이 가능합니다.</div>
+      </div>
+
+      <div class="stage-outer">
+        <div class="ruler-axis" id="rulerAxis"></div>
+        <div class="stage-scroll" id="stageScroll">
+          <div class="stage-inner" id="stageInner">
+            <div class="ruler-area" id="rulerArea">
+              <div class="grid-lines" id="gridLines"></div>
+              <div class="lineup-row" id="lineupRow"></div>
+            </div>
+          </div>
+        </div>
+        <div class="empty-state" id="emptyState">비교할 학생이나 동물·사물을 선택해 주세요</div>
+      </div>
+
+      <div class="card">
+        <div class="sub-tabs" id="pickerTabs">
+          <button class="sub-tab active" data-ptab="students">학생 목록 (<span id="studentCount">0</span>)</button>
+          <button class="sub-tab" data-ptab="objects">동물 · 사물 · 인물</button>
+          <button class="sub-tab" data-ptab="custom">직접 추가 / 이미지 업로드</button>
+        </div>
+
+        <div id="ptab-students">
+          <div class="row">
+            <input type="text" id="searchInput" placeholder="학생 이름 검색..." style="width: 180px;" />
+            <select id="schoolFilter">
+              <option value="ALL">전체 학원</option>
+            </select>
+            <label class="check-wrap">
+              <input type="checkbox" id="hideAlts" checked />
+              동일 키 이격 숨기기
+            </label>
+          </div>
+          <div class="picker-grid" id="pickerGrid"></div>
+        </div>
+
+        <div id="ptab-objects" class="hidden">
+          <div id="objectPicker"></div>
+        </div>
+
+        <div id="ptab-custom" class="hidden">
+          <div class="row">
+            <input type="text" id="customName" placeholder="이름 (예: 선생님, 내 강아지)" style="width: 190px;" />
+            <input type="number" id="customHeight" placeholder="키 (cm)" min="10" max="1000" style="width: 105px;" />
+            <input type="file" id="customImage" accept="image/*" style="font-size: 0.8rem;" />
+            <button class="btn btn-primary" id="btnAddCustom">+ 스테이지에 추가</button>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--muted); margin-top: 8px;">
+            이미지를 올리지 않으면 기본 성인 남성 일러스트로 추가됩니다. PNG/WEBP 이미지를 올리면 학생과 동일하게 발끝·정수리 보정 기능을 사용할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-group" class="hidden">
+      <div class="card">
+        <div class="row">
+          <input type="text" id="groupSearch" placeholder="이름 검색..." style="width: 160px;" />
+          <select id="groupSchool">
+            <option value="ALL">전체 학원</option>
+          </select>
+          <select id="groupStep">
+            <option value="1">1cm 단위 (같은 키)</option>
+            <option value="5">5cm 구간</option>
+            <option value="10">10cm 구간</option>
+          </select>
+          <select id="groupOrder">
+            <option value="asc">작은 키부터</option>
+            <option value="desc">큰 키부터</option>
+          </select>
+          <label class="check-wrap">
+            <input type="checkbox" id="groupHideAlts" checked />
+            동일 키 이격 숨기기
+          </label>
+        </div>
+      </div>
+      <div class="card" id="groupContainer"></div>
+    </section>
+  </div>
+
+  <!-- 기준선 보정 모달 -->
+  <div class="modal-backdrop hidden" id="calModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="calTitle">기준선 보정</h2>
+        <button class="btn btn-ghost" id="calClose">✕</button>
+      </div>
+      <p class="modal-desc">
+        <strong style="color:#ef4444;">빨간선</strong>을 헤일로·모자를 제외한 <strong>정수리</strong>에,
+        <strong style="color:#2563eb;">파란선</strong>을 굽을 제외한 <strong>발바닥</strong>에 드래그해 맞추세요.
+      </p>
+
+      <div class="cal-stage">
+        <div class="cal-img-wrap" id="calImgWrap">
+          <img id="calImg" alt="보정 미리보기" />
+          <div class="cal-line top" id="calLineTop"><span class="cal-tag">정수리</span></div>
+          <div class="cal-line bottom" id="calLineBottom"><span class="cal-tag">발바닥</span></div>
+        </div>
+      </div>
+
+      <div class="cal-sliders">
+        <label>
+          <span>정수리 위치: <strong id="calTopVal">0.0%</strong></span>
+          <input type="range" id="calTopSlider" min="0" max="90" step="0.1" />
+        </label>
+        <label>
+          <span>발바닥 위치: <strong id="calBottomVal">100.0%</strong></span>
+          <input type="range" id="calBottomSlider" min="10" max="100" step="0.1" />
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn" id="calReset">초기값 복원</button>
+        <div class="row">
+          <button class="btn" id="calCancel">취소</button>
+          <button class="btn btn-primary" id="calSave">저장 및 적용</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="students.js"></script>
+  <script src="calibrations.js"></script>
+  <script src="objects.js"></script>
+  <script>
+    /* 사쿠가와 중학교, 토키와다이 중학교, 그 외(기타)를 '콜라보'로 통합 */
+    const COLLAB_SCHOOLS = new Set([
+      "사쿠가와 중학교", "사쿠가와", "Sakugawa",
+      "토키와다이 중학교", "토키와다이", "Tokiwadai",
+      "그 외", "기타", "ETC"
+    ]);
+    function normalizeSchool(school) {
+      const s = String(school || "").trim();
+      return COLLAB_SCHOOLS.has(s) ? "콜라보" : s;
+    }
+
+    const STUDENTS = (Array.isArray(window.BA_STUDENTS) ? window.BA_STUDENTS : []).map((s) => ({
+      ...s,
+      school: normalizeSchool(s.school),
+    }));
+    const FILE_CALIBRATIONS = (window.BA_CALIBRATIONS && typeof window.BA_CALIBRATIONS === "object")
+      ? window.BA_CALIBRATIONS
+      : {};
+    const OBJECTS = Array.isArray(window.BA_OBJECTS) ? window.BA_OBJECTS : [];
+    const STAGE_PX = 460;
+    const STORAGE_KEY = "ba_height_calibrations_v2";
+
+    let selectedItems = [];
+    let alignMode = "even"; // "center" | "even" | "left"
+    let baseSlotWidth = 210;
+    let showGuides = false;
+    let localCalibrations = loadLocalCalibrations();
+    let activeCalTarget = null;
+    let calDraft = { top: 0, bottom: 1 };
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadLocalCalibrations() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+    function saveLocalCalibrations() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(localCalibrations));
+    }
+
+    function getBounds(item) {
+      if (item.kind === "object") return { top: 0, bottom: 1, isManual: false };
+      const key = String(item.id);
+      const fromFile = FILE_CALIBRATIONS[key];
+      const fromLocal = localCalibrations[key];
+
+      if (fromFile && fromLocal) {
+        const ft = fromFile.updatedAt || 0;
+        const lt = fromLocal.updatedAt || 0;
+        const chosen = lt >= ft ? fromLocal : fromFile;
+        return { top: chosen.top, bottom: chosen.bottom, isManual: true };
+      }
+      if (fromLocal) return { top: fromLocal.top, bottom: fromLocal.bottom, isManual: true };
+      if (fromFile) return { top: fromFile.top, bottom: fromFile.bottom, isManual: true };
+
+      return {
+        top: typeof item.autoTop === "number" ? item.autoTop : 0,
+        bottom: typeof item.autoBottom === "number" ? item.autoBottom : 1,
+        isManual: false,
+      };
+    }
+
+    function normalizeZOrders() {
+      const sorted = [...selectedItems].sort((a, b) => (a.zOrder || 0) - (b.zOrder || 0));
+      sorted.forEach((item, idx) => {
+        item.zOrder = idx + 1;
+      });
+    }
+
+    function addItemWithZ(item) {
+      const maxZ = selectedItems.reduce((m, x) => Math.max(m, x.zOrder || 0), 0);
+      selectedItems.push({ ...item, zOrder: maxZ + 1 });
+      normalizeZOrders();
+    }
+
+    function changeLayer(id, action) {
+      normalizeZOrders();
+      const target = selectedItems.find((x) => x.id === id);
+      if (!target) return;
+
+      const sorted = [...selectedItems].sort((a, b) => a.zOrder - b.zOrder);
+      const pos = sorted.findIndex((x) => x.id === id);
+      if (pos < 0) return;
+
+      if (action === "up" && pos < sorted.length - 1) {
+        [sorted[pos], sorted[pos + 1]] = [sorted[pos + 1], sorted[pos]];
+      } else if (action === "down" && pos > 0) {
+        [sorted[pos], sorted[pos - 1]] = [sorted[pos - 1], sorted[pos]];
+      } else if (action === "front") {
+        sorted.splice(pos, 1);
+        sorted.push(target);
+      } else if (action === "back") {
+        sorted.splice(pos, 1);
+        sorted.unshift(target);
+      }
+
+      sorted.forEach((item, idx) => {
+        item.zOrder = idx + 1;
+      });
+      renderStage();
+    }
+
+    function init() {
+      if (STUDENTS.length === 0) {
+        $("dataError").classList.remove("hidden");
+      }
+
+      const schools = [...new Set(STUDENTS.map((s) => s.school))].sort((a, b) => {
+        if (a === "콜라보") return 1;
+        if (b === "콜라보") return -1;
+        return a.localeCompare(b, "ko");
+      });
+      schools.forEach((sch) => {
+        [$("schoolFilter"), $("groupSchool")].forEach((sel) => {
+          const opt = document.createElement("option");
+          opt.value = sch;
+          opt.textContent = sch;
+          sel.appendChild(opt);
+        });
+      });
+
+      $("rulerAxis").style.height = `${STAGE_PX}px`;
+      $("rulerArea").style.height = `${STAGE_PX}px`;
+
+      bindEvents();
+      renderAll();
+    }
+
+    function getScaleConfig() {
+      const tallest = selectedItems.reduce((m, x) => Math.max(m, x.height), 0);
+      let maxCm = 200;
+      if (tallest > 190) {
+        maxCm = Math.ceil((tallest + 25) / 50) * 50;
+      }
+      let minorStep = 10;
+      let majorStep = 20;
+      if (maxCm > 400) {
+        minorStep = 25;
+        majorStep = 50;
+      } else if (maxCm > 260) {
+        minorStep = 20;
+        majorStep = 40;
+      }
+      return { maxCm, minorStep, majorStep, pxPerCm: STAGE_PX / maxCm };
+    }
+
+    function renderRuler(cfg) {
+      const grid = $("gridLines");
+      const axis = $("rulerAxis");
+      grid.innerHTML = "";
+      axis.innerHTML = "";
+
+      for (let cm = 0; cm <= cfg.maxCm; cm += cfg.minorStep) {
+        const bottomPx = cm * cfg.pxPerCm;
+        const isMajor = cm % cfg.majorStep === 0;
+
+        if (cm > 0) {
+          const line = document.createElement("div");
+          line.className = "grid-line" + (isMajor ? " major" : "");
+          line.style.bottom = `${bottomPx}px`;
+          grid.appendChild(line);
+        }
+
+        if (isMajor) {
+          const label = document.createElement("div");
+          label.className = "axis-label" + (cm === 0 ? " zero" : "");
+          label.style.bottom = `${bottomPx}px`;
+          label.textContent = `${cm}cm`;
+          axis.appendChild(label);
+        }
+      }
+
+      if (showGuides) {
+        selectedItems.forEach((item) => {
+          const g = document.createElement("div");
+          g.className = "full-guide";
+          g.style.bottom = `${item.height * cfg.pxPerCm}px`;
+          grid.appendChild(g);
+        });
+      }
+    }
+
+    function renderStage() {
+      normalizeZOrders();
+      const cfg = getScaleConfig();
+      renderRuler(cfg);
+
+      const row = $("lineupRow");
+      row.innerHTML = "";
+      $("emptyState").classList.toggle("hidden", selectedItems.length > 0);
+
+      let totalNeededWidth = 0;
+      const gapPx = Math.max(24, Math.round(baseSlotWidth * 0.22));
+      const totalCount = selectedItems.length;
+
+      selectedItems.forEach((item, idx) => {
+        const bounds = getBounds(item);
+        const span = Math.max(0.05, bounds.bottom - bounds.top);
+        const exactHeightPx = item.height * cfg.pxPerCm;
+        const imgHeightPx = exactHeightPx / span;
+        const imgBottomPx = -((1 - bounds.bottom) * imgHeightPx);
+
+        let slotW = baseSlotWidth;
+        let svgWidthPx = null;
+        if (item.kind === "object") {
+          svgWidthPx = (item.vbW / item.vbH) * imgHeightPx;
+          slotW = Math.max(Math.round(baseSlotWidth * 0.72), Math.round(svgWidthPx + 24));
+        }
+        totalNeededWidth += slotW;
+
+        const slot = document.createElement("div");
+        slot.className = "char-slot";
+        slot.style.flexBasis = `${slotW}px`;
+        slot.style.width = `${slotW}px`;
+        slot.style.zIndex = String(10 + (item.zOrder || 1));
+
+        if (item.kind === "object") {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("class", "char-svg");
+          svg.setAttribute("viewBox", `0 0 ${item.vbW} ${item.vbH}`);
+          svg.style.height = `${imgHeightPx}px`;
+          svg.style.width = `${svgWidthPx}px`;
+          svg.style.bottom = `${imgBottomPx}px`;
+          svg.innerHTML = item.svg;
+          slot.appendChild(svg);
+        } else {
+          const img = document.createElement("img");
+          img.className = "char-img";
+          img.src = item.portrait;
+          img.alt = item.name;
+          img.style.height = `${imgHeightPx}px`;
+          img.style.width = "auto";
+          img.style.bottom = `${imgBottomPx}px`;
+          if (item.icon) img.onerror = () => { img.src = item.icon; };
+          slot.appendChild(img);
+        }
+
+        const marker = document.createElement("div");
+        marker.className = "head-marker";
+        marker.style.bottom = `${exactHeightPx}px`;
+        marker.innerHTML = `<div class="head-tag">${item.height}cm</div><div class="head-tick"></div>`;
+        slot.appendChild(marker);
+
+        const label = document.createElement("div");
+        label.className = "char-label";
+        const calDot = bounds.isManual ? `<span class="calibrated-dot" title="수동 보정됨"></span>` : "";
+        label.innerHTML = `
+          <div class="char-name" title="${item.name}">${item.name}${calDot}</div>
+          <div class="char-sub">${item.school}</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "char-actions";
+
+        const row1 = document.createElement("div");
+        row1.className = "action-row";
+
+        const mkBtn = (txt, title, fn, cls = "") => {
+          const b = document.createElement("button");
+          b.className = "mini-btn" + (cls ? " " + cls : "");
+          b.textContent = txt;
+          b.title = title;
+          b.onclick = fn;
+          return b;
+        };
+
+        if (idx > 0) row1.appendChild(mkBtn("◀", "왼쪽으로 이동", () => moveItem(idx, -1)));
+        if (idx < totalCount - 1) row1.appendChild(mkBtn("▶", "오른쪽으로 이동", () => moveItem(idx, 1)));
+        if (totalCount > 1) {
+          row1.appendChild(mkBtn("맨뒤", "이미지 맨 뒤로 보내기", () => changeLayer(item.id, "back")));
+          row1.appendChild(mkBtn("뒤", "이미지 한 단계 뒤로", () => changeLayer(item.id, "down")));
+          row1.appendChild(mkBtn("앞", "이미지 한 단계 앞으로", () => changeLayer(item.id, "up")));
+          row1.appendChild(mkBtn("맨앞", "이미지 맨 앞으로 가져오기", () => changeLayer(item.id, "front")));
+        }
+
+        const row2 = document.createElement("div");
+        row2.className = "action-row";
+        if (item.kind !== "object") {
+          row2.appendChild(mkBtn("보정", "정수리/발바닥 기준선 보정", () => openCalibration(item)));
+        }
+        row2.appendChild(mkBtn("제거", "스테이지에서 제거", () => removeItem(item.id), "del"));
+
+        if (row1.children.length > 0) actions.appendChild(row1);
+        actions.appendChild(row2);
+        label.appendChild(actions);
+        slot.appendChild(label);
+        row.appendChild(slot);
+      });
+
+      applyStageAlignment(totalNeededWidth, gapPx);
+      renderStats();
+    }
+
+    function applyStageAlignment(totalSlotsWidth, gapPx) {
+      const scrollEl = $("stageScroll");
+      const innerEl = $("stageInner");
+      const rowEl = $("lineupRow");
+      const count = selectedItems.length;
+
+      const padH = 96 + 68;
+      const availWidth = Math.max(300, scrollEl.clientWidth - padH);
+      const minNeeded = totalSlotsWidth + Math.max(0, count - 1) * gapPx;
+
+      if (count === 0) {
+        innerEl.style.width = "100%";
+        rowEl.style.justifyContent = "center";
+        rowEl.style.gap = "0px";
+        return;
+      }
+
+      if (minNeeded > availWidth) {
+        innerEl.style.width = `${minNeeded + padH}px`;
+        rowEl.style.justifyContent = "flex-start";
+        rowEl.style.gap = `${gapPx}px`;
+      } else {
+        innerEl.style.width = "100%";
+        if (alignMode === "even") {
+          rowEl.style.justifyContent = "space-evenly";
+          rowEl.style.gap = "0px";
+        } else if (alignMode === "center") {
+          rowEl.style.justifyContent = "center";
+          rowEl.style.gap = `${gapPx}px`;
+        } else {
+          rowEl.style.justifyContent = "flex-start";
+          rowEl.style.gap = `${gapPx}px`;
+        }
+      }
+    }
+
+    /* ================= PNG 이미지 저장 ================= */
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function loadBitmapFromUrl(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("이미지 로드 실패"));
+        img.src = url;
+      });
+    }
+
+    async function loadExportDrawable(item, targetW, targetH, dpr, revokeList) {
+      if (item.kind === "object") {
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${item.vbW} ${item.vbH}" width="${Math.max(1, Math.ceil(targetW * dpr))}" height="${Math.max(1, Math.ceil(targetH * dpr))}">${item.svg}</svg>`;
+        const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const objUrl = URL.createObjectURL(blob);
+        revokeList.push(objUrl);
+        return await loadBitmapFromUrl(objUrl);
+      }
+
+      const src = item.portrait;
+      if (src.startsWith("data:") || src.startsWith("blob:")) {
+        return await loadBitmapFromUrl(src);
+      }
+
+      // 캐시된 non-CORS 응답 충돌을 피하기 위해 fetch로 Blob 우선 로드
+      try {
+        const res = await fetch(src, { mode: "cors", cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const objUrl = URL.createObjectURL(blob);
+        revokeList.push(objUrl);
+        return await loadBitmapFromUrl(objUrl);
+      } catch {
+        // Fallback: crossOrigin="anonymous"로 재시도
+        return await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("CORS_ERROR"));
+          const sep = src.includes("?") ? "&" : "?";
+          img.src = `${src}${sep}_export=${Date.now()}`;
+        });
+      }
+    }
+
+    async function exportStageAsImage() {
+      if (selectedItems.length === 0) {
+        alert("먼저 비교할 학생이나 오브젝트를 선택해 주세요.");
+        return;
+      }
+
+      const btn = $("btnSaveImg");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+
+      const revokeList = [];
+      try {
+        normalizeZOrders();
+        const cfg = getScaleConfig();
+        const DPR = 2;
+        const gapPx = Math.max(24, Math.round(baseSlotWidth * 0.22));
+        const cs = getComputedStyle(document.body);
+        const theme = {
+          stageBg: cs.getPropertyValue("--stage-bg").trim() || "#ffffff",
+          stageBgAlpha: cs.getPropertyValue("--stage-bg-alpha").trim() || "rgba(255,255,255,0.9)",
+          text: cs.getPropertyValue("--text").trim() || "#111827",
+          muted: cs.getPropertyValue("--muted").trim() || "#6b7280",
+          border: cs.getPropertyValue("--border").trim() || "#e5e7eb",
+          accent: cs.getPropertyValue("--accent").trim() || "#2563eb",
+          gridMinor: cs.getPropertyValue("--grid-minor").trim() || "rgba(17,24,39,0.06)",
+          gridMajor: cs.getPropertyValue("--grid-major").trim() || "rgba(17,24,39,0.14)",
+          floor: cs.getPropertyValue("--floor").trim() || "#111827",
+          guideLine: cs.getPropertyValue("--guide-line").trim() || "rgba(37,99,235,0.32)",
+        };
+
+        // 텍스트 너비 측정용 임시 컨텍스트
+        const measureCtx = document.createElement("canvas").getContext("2d");
+        const fontSans = "'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        const fontMono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
+        // 1. 각 아이템 크기 계산 및 이미지 로드
+        const prepared = [];
+        for (let i = 0; i < selectedItems.length; i++) {
+          const item = selectedItems[i];
+          const bounds = getBounds(item);
+          const span = Math.max(0.05, bounds.bottom - bounds.top);
+          const exactHeightPx = item.height * cfg.pxPerCm;
+          const imgHeightPx = exactHeightPx / span;
+          const imgTopAboveFloor = bounds.bottom * imgHeightPx;
+
+          let slotW = baseSlotWidth;
+          let targetW = baseSlotWidth;
+          if (item.kind === "object") {
+            targetW = (item.vbW / item.vbH) * imgHeightPx;
+            slotW = Math.max(Math.round(baseSlotWidth * 0.72), Math.round(targetW + 24));
+          }
+
+          const drawable = await loadExportDrawable(item, targetW, imgHeightPx, DPR, revokeList);
+          const drawW = item.kind === "object"
+            ? targetW
+            : (drawable.naturalWidth / Math.max(1, drawable.naturalHeight)) * imgHeightPx;
+
+          measureCtx.font = `700 13px ${fontSans}`;
+          const nameW = measureCtx.measureText(item.name).width;
+          measureCtx.font = `400 11px ${fontSans}`;
+          const subW = measureCtx.measureText(item.school).width;
+          const labelW = Math.max(88, Math.min(180, Math.max(nameW, subW) + 18));
+
+          const visualHalfW = Math.max(drawW / 2, labelW / 2, 38);
+
+          prepared.push({
+            item,
+            bounds,
+            exactHeightPx,
+            imgHeightPx,
+            imgTopAboveFloor,
+            drawW,
+            slotW,
+            labelW,
+            visualHalfW,
+            drawable,
+            centerX: 0,
+          });
+        }
+
+        // 2. X 좌표 배치 및 왼쪽 정렬 시 자동 크롭 계산
+        const rulerWidth = 64;
+        const padLeft = 96;
+        const padRight = 56;
+        const totalSlotsWidth = prepared.reduce((s, p) => s + p.slotW, 0);
+        const minNeeded = totalSlotsWidth + Math.max(0, prepared.length - 1) * gapPx;
+        const stageVisibleW = $("stageScroll").clientWidth || 1000;
+        const availWidth = Math.max(300, stageVisibleW - padLeft - padRight);
+        const isOverflow = minNeeded > availWidth;
+
+        let canvasW = stageVisibleW;
+
+        if (alignMode === "left" || isOverflow) {
+          // 왼쪽 정렬: 캐릭터 수와 실제 폭에 맞춰 우측 여백 자동 자르기
+          let cursor = padLeft;
+          prepared.forEach((p) => {
+            p.centerX = cursor + p.slotW / 2;
+            cursor += p.slotW + gapPx;
+          });
+
+          // 첫 캐릭터 날개 등이 좌측 눈금자를 침범하면 전체를 살짝 우측으로 밀어 보호
+          const minLeftEdge = Math.min(...prepared.map((p) => p.centerX - p.visualHalfW));
+          if (minLeftEdge < rulerWidth + 16) {
+            const shift = (rulerWidth + 16) - minLeftEdge;
+            prepared.forEach((p) => { p.centerX += shift; });
+          }
+
+          const maxRightEdge = Math.max(...prepared.map((p) => p.centerX + p.visualHalfW));
+          canvasW = Math.max(320, Math.ceil(maxRightEdge + padRight));
+        } else if (alignMode === "center") {
+          const startX = padLeft + (availWidth - minNeeded) / 2;
+          let cursor = startX;
+          prepared.forEach((p) => {
+            p.centerX = cursor + p.slotW / 2;
+            cursor += p.slotW + gapPx;
+          });
+          const maxRightEdge = Math.max(...prepared.map((p) => p.centerX + p.visualHalfW));
+          canvasW = Math.max(stageVisibleW, Math.ceil(maxRightEdge + 36));
+        } else {
+          // 균등 분할 (even)
+          const freeSpace = availWidth - totalSlotsWidth;
+          const evenGap = freeSpace / (prepared.length + 1);
+          let cursor = padLeft + evenGap;
+          prepared.forEach((p) => {
+            p.centerX = cursor + p.slotW / 2;
+            cursor += p.slotW + evenGap;
+          });
+          const maxRightEdge = Math.max(...prepared.map((p) => p.centerX + p.visualHalfW));
+          canvasW = Math.max(stageVisibleW, Math.ceil(maxRightEdge + 36));
+        }
+
+        // 3. 상·하단 여백 계산 (헤일로/모자 안 잘리게 자동 확보)
+        const highestAboveFloor = Math.max(
+          STAGE_PX,
+          ...prepared.map((p) => Math.max(p.imgTopAboveFloor, p.exactHeightPx + 30))
+        );
+        const padTop = Math.max(76, Math.ceil(highestAboveFloor - STAGE_PX + 28));
+        const padBottom = 76;
+        const floorY = padTop + STAGE_PX;
+        const canvasH = floorY + padBottom;
+
+        // 4. 캔버스 생성 및 렌더링
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(canvasW * DPR);
+        canvas.height = Math.round(canvasH * DPR);
+        const ctx = canvas.getContext("2d");
+        ctx.scale(DPR, DPR);
+
+        // 배경
+        ctx.fillStyle = theme.stageBg;
+        ctx.fillRect(0, 0, canvasW, canvasH);
+
+        // 눈금선 및 좌측 축 라벨
+        ctx.font = `500 11px ${fontMono}`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let cm = 0; cm <= cfg.maxCm; cm += cfg.minorStep) {
+          const y = Math.round(floorY - cm * cfg.pxPerCm) + 0.5;
+          const isMajor = cm % cfg.majorStep === 0;
+
+          if (cm > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = isMajor ? theme.gridMajor : theme.gridMinor;
+            ctx.lineWidth = 1;
+            if (!isMajor) ctx.setLineDash([4, 4]);
+            ctx.moveTo(rulerWidth - 2, y);
+            ctx.lineTo(canvasW - 16, y);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (isMajor) {
+            ctx.fillStyle = cm === 0 ? theme.text : theme.muted;
+            ctx.font = `${cm === 0 ? "700" : "500"} 11px ${fontMono}`;
+            ctx.fillText(`${cm}cm`, rulerWidth - 10, floorY - cm * cfg.pxPerCm);
+          }
+        }
+
+        // 키 비교선 옵션
+        if (showGuides) {
+          ctx.save();
+          ctx.strokeStyle = theme.guideLine;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([5, 4]);
+          prepared.forEach((p) => {
+            const y = Math.round(floorY - p.exactHeightPx) + 0.5;
+            ctx.beginPath();
+            ctx.moveTo(rulerWidth - 2, y);
+            ctx.lineTo(canvasW - 16, y);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 0cm 바닥선
+        ctx.fillStyle = theme.floor;
+        ctx.fillRect(rulerWidth - 2, floorY - 1, canvasW - rulerWidth - 14, 2);
+
+        // 캐릭터/오브젝트 그리기 (zOrder 순서대로!)
+        const byLayer = [...prepared].sort((a, b) => (a.item.zOrder || 0) - (b.item.zOrder || 0));
+        byLayer.forEach((p) => {
+          const imgTopY = floorY - p.imgTopAboveFloor;
+          const imgLeftX = p.centerX - p.drawW / 2;
+          ctx.drawImage(p.drawable, imgLeftX, imgTopY, p.drawW, p.imgHeightPx);
+        });
+
+        // 정수리 키 배지 + 눈금선
+        prepared.forEach((p) => {
+          const headY = floorY - p.exactHeightPx;
+          // 파란 정수리 틱
+          ctx.fillStyle = theme.accent;
+          ctx.fillRect(p.centerX - 22, headY - 0.75, 44, 1.5);
+
+          // 키 배지
+          const tagText = `${p.item.height}cm`;
+          ctx.font = `700 11.5px ${fontSans}`;
+          const tw = ctx.measureText(tagText).width;
+          const pillW = tw + 14;
+          const pillH = 20;
+          const pillX = p.centerX - pillW / 2;
+          const pillY = headY - pillH - 4;
+
+          drawRoundRect(ctx, pillX, pillY, pillW, pillH, 10);
+          ctx.fillStyle = theme.stageBgAlpha;
+          ctx.fill();
+          ctx.strokeStyle = theme.border;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = theme.text;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(tagText, p.centerX, pillY + pillH / 2 + 0.5);
+        });
+
+        // 하단 이름/학원 라벨
+        prepared.forEach((p) => {
+          const boxW = p.labelW;
+          const boxH = 38;
+          const boxX = p.centerX - boxW / 2;
+          const boxY = floorY + 14;
+
+          drawRoundRect(ctx, boxX, boxY, boxW, boxH, 7);
+          ctx.fillStyle = theme.stageBgAlpha;
+          ctx.fill();
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = theme.text;
+          ctx.font = `700 13px ${fontSans}`;
+          ctx.fillText(p.item.name, p.centerX, boxY + 13, 164);
+
+          ctx.fillStyle = theme.muted;
+          ctx.font = `400 11px ${fontSans}`;
+          ctx.fillText(p.item.school, p.centerX, boxY + 29, 164);
+        });
+
+        // PNG 다운로드
+        const now = new Date();
+        const pad2 = (n) => String(n).padStart(2, "0");
+        const stamp = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}_${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("PNG 생성 실패");
+
+        const dlUrl = URL.createObjectURL(blob);
+        revokeList.push(dlUrl);
+        const a = document.createElement("a");
+        a.href = dlUrl;
+        a.download = `kivotos_height_${stamp}.png`;
+        a.click();
+      } catch (err) {
+        console.error(err);
+        alert(
+          "이미지 저장 중 오류가 발생했습니다.\n" +
+          "외부 이미지 서버(SchaleDB) CORS 정책이나 네트워크 문제일 수 있습니다.\n" +
+          "로컬 파일(file://)에서 차단되는 경우 해당 폴더에서 'python -m http.server 8000' 실행 후 http://localhost:8000 으로 접속해 시도해 주세요."
+        );
+      } finally {
+        revokeList.forEach((u) => URL.revokeObjectURL(u));
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    function moveItem(index, delta) {
+      const next = index + delta;
+      if (next < 0 || next >= selectedItems.length) return;
+      [selectedItems[index], selectedItems[next]] = [selectedItems[next], selectedItems[index]];
+      renderStage();
+    }
+
+    function removeItem(id) {
+      selectedItems = selectedItems.filter((x) => x.id !== id);
+      normalizeZOrders();
+      renderAll();
+    }
+
+    function toggleItem(item) {
+      const idx = selectedItems.findIndex((x) => x.id === item.id);
+      if (idx >= 0) {
+        selectedItems.splice(idx, 1);
+        normalizeZOrders();
+      } else {
+        addItemWithZ(item);
+      }
+      renderAll();
+    }
+
+    function renderStats() {
+      const bar = $("statsBar");
+      const fileCalCount = Object.keys(FILE_CALIBRATIONS).length;
+      if (selectedItems.length === 0) {
+        const extra = fileCalCount > 0 ? ` (보정 파일 ${fileCalCount}명 적용 중)` : "";
+        bar.textContent = `아래에서 학생이나 오브젝트를 선택해 비교해 보세요.${extra}`;
+        return;
+      }
+      const hs = selectedItems.map((x) => x.height);
+      const min = Math.min(...hs);
+      const max = Math.max(...hs);
+      const avg = (hs.reduce((a, b) => a + b, 0) / hs.length).toFixed(1);
+      const s = selectedItems.find((x) => x.height === min);
+      const t = selectedItems.find((x) => x.height === max);
+
+      bar.innerHTML = `
+        <span>대상: <strong>${selectedItems.length}</strong></span>
+        <span>평균: <strong>${avg}cm</strong></span>
+        <span>최소: <strong>${s.name} (${min}cm)</strong></span>
+        <span>최대: <strong>${t.name} (${max}cm)</strong></span>
+        <span>키 차이: <strong>${max - min}cm</strong></span>
+      `;
+    }
+
+    function getFilteredStudents(searchId = "searchInput", schoolId = "schoolFilter", altId = "hideAlts") {
+      const q = $(searchId).value.trim().toLowerCase();
+      const sch = $(schoolId).value;
+      const hideAlts = $(altId).checked;
+
+      return STUDENTS.filter((s) => {
+        if (hideAlts && s.sameHeightAlt) return false;
+        if (sch !== "ALL" && s.school !== sch) return false;
+        if (q && !s.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderStudentPicker() {
+      const list = getFilteredStudents();
+      $("studentCount").textContent = list.length;
+      const grid = $("pickerGrid");
+      grid.innerHTML = "";
+      const selectedIds = new Set(selectedItems.map((x) => x.id));
+
+      list.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (selectedIds.has(s.id) ? " selected" : "");
+        btn.innerHTML = `
+          <img src="${s.icon}" alt="${s.name}" loading="lazy" />
+          <div class="chip-meta">
+            <div class="chip-name">${s.name}</div>
+            <div class="chip-sub">${s.height}cm · ${s.school}</div>
+          </div>
+        `;
+        btn.onclick = () => toggleItem({ ...s, kind: "student" });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderObjectPicker() {
+      const container = $("objectPicker");
+      container.innerHTML = "";
+
+      if (OBJECTS.length === 0) {
+        container.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);"><code>objects.js</code> 파일을 같은 폴더에 저장한 뒤 새로고침해 주세요.</p>`;
+        return;
+      }
+
+      const selectedIds = new Set(selectedItems.map((x) => x.id));
+      const categories = [...new Set(OBJECTS.map((o) => o.category))];
+
+      categories.forEach((cat) => {
+        const title = document.createElement("div");
+        title.className = "obj-cat-title";
+        title.textContent = cat;
+        container.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "picker-grid";
+        grid.style.maxHeight = "none";
+        grid.style.marginTop = "0";
+
+        OBJECTS.filter((o) => o.category === cat).forEach((obj) => {
+          const btn = document.createElement("button");
+          btn.className = "chip" + (selectedIds.has(obj.id) ? " selected" : "");
+          btn.innerHTML = `
+            <div class="chip-icon-box">
+              <svg viewBox="0 0 ${obj.vbW} ${obj.vbH}">${obj.svg}</svg>
+            </div>
+            <div class="chip-meta">
+              <div class="chip-name">${obj.name}</div>
+              <div class="chip-sub">${obj.height}cm</div>
+            </div>
+          `;
+          btn.onclick = () => toggleItem({ ...obj, kind: "object" });
+          grid.appendChild(btn);
+        });
+
+        container.appendChild(grid);
+      });
+    }
+
+    function renderGroups() {
+      const list = getFilteredStudents("groupSearch", "groupSchool", "groupHideAlts");
+      const step = parseInt($("groupStep").value, 10);
+      const order = $("groupOrder").value;
+      const container = $("groupContainer");
+      container.innerHTML = "";
+
+      const buckets = new Map();
+      list.forEach((s) => {
+        const k = Math.floor(s.height / step) * step;
+        if (!buckets.has(k)) buckets.set(k, []);
+        buckets.get(k).push(s);
+      });
+
+      const keys = [...buckets.keys()].sort((a, b) => (order === "asc" ? a - b : b - a));
+      const selectedIds = new Set(selectedItems.map((x) => x.id));
+
+      keys.forEach((k) => {
+        const arr = buckets.get(k);
+        const row = document.createElement("div");
+        row.className = "group-row";
+        const label = step === 1 ? `${k}cm` : `${k}~${k + step - 1}cm`;
+        row.innerHTML = `<div class="group-badge">${label}<span>${arr.length}명</span></div>`;
+
+        const wrap = document.createElement("div");
+        wrap.className = "group-list";
+        arr.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.className = "chip" + (selectedIds.has(s.id) ? " selected" : "");
+          btn.innerHTML = `
+            <img src="${s.icon}" alt="${s.name}" loading="lazy" />
+            <div class="chip-meta">
+              <div class="chip-name">${s.name}</div>
+              <div class="chip-sub">${s.height}cm · ${s.school}</div>
+            </div>
+          `;
+          btn.onclick = () => toggleItem({ ...s, kind: "student" });
+          wrap.appendChild(btn);
+        });
+        row.appendChild(wrap);
+        container.appendChild(row);
+      });
+    }
+
+    function openCalibration(item) {
+      activeCalTarget = item;
+      const b = getBounds(item);
+      calDraft = { top: b.top, bottom: b.bottom };
+
+      $("calTitle").textContent = `${item.name} (${item.height}cm) 기준선 보정`;
+      $("calImg").src = item.portrait;
+      updateCalUI();
+      $("calModal").classList.remove("hidden");
+    }
+
+    function updateCalUI() {
+      const topPct = +(calDraft.top * 100).toFixed(1);
+      const botPct = +(calDraft.bottom * 100).toFixed(1);
+      $("calLineTop").style.top = `${topPct}%`;
+      $("calLineBottom").style.top = `${botPct}%`;
+      $("calTopSlider").value = topPct;
+      $("calBottomSlider").value = botPct;
+      $("calTopVal").textContent = `${topPct}%`;
+      $("calBottomVal").textContent = `${botPct}%`;
+    }
+
+    function setupCalDrag(lineEl, which) {
+      lineEl.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        lineEl.setPointerCapture(e.pointerId);
+        const onMove = (ev) => {
+          const rect = $("calImgWrap").getBoundingClientRect();
+          if (rect.height <= 0) return;
+          let ratio = (ev.clientY - rect.top) / rect.height;
+          ratio = Math.max(0, Math.min(1, ratio));
+          if (which === "top") {
+            calDraft.top = Math.min(ratio, calDraft.bottom - 0.05);
+          } else {
+            calDraft.bottom = Math.max(ratio, calDraft.top + 0.05);
+          }
+          updateCalUI();
+        };
+        const onUp = () => {
+          lineEl.removeEventListener("pointermove", onMove);
+          lineEl.removeEventListener("pointerup", onUp);
+        };
+        lineEl.addEventListener("pointermove", onMove);
+        lineEl.addEventListener("pointerup", onUp);
+      });
+    }
+
+    function renderAll() {
+      renderStage();
+      renderStudentPicker();
+      renderObjectPicker();
+      renderGroups();
+    }
+
+    function bindEvents() {
+      $("mainTabSeg").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          $("mainTabSeg").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const t = btn.dataset.tab;
+          $("tab-mugshot").classList.toggle("hidden", t !== "mugshot");
+          $("tab-group").classList.toggle("hidden", t !== "group");
+          if (t === "mugshot") renderStage();
+        };
+      });
+
+      $("btnTheme").onclick = () => {
+        document.body.classList.toggle("dark");
+        $("btnTheme").textContent = document.body.classList.contains("dark") ? "라이트 모드" : "다크 모드";
+      };
+
+      $("alignSeg").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          $("alignSeg").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          alignMode = btn.dataset.align;
+          renderStage();
+        };
+      });
+
+      $("spacingSlider").addEventListener("input", (e) => {
+        baseSlotWidth = parseInt(e.target.value, 10);
+        renderStage();
+      });
+      $("chkGuides").addEventListener("change", (e) => {
+        showGuides = e.target.checked;
+        renderStage();
+      });
+
+      $("pickerTabs").querySelectorAll(".sub-tab").forEach((btn) => {
+        btn.onclick = () => {
+          $("pickerTabs").querySelectorAll(".sub-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const t = btn.dataset.ptab;
+          ["students", "objects", "custom"].forEach((k) => {
+            $(`ptab-${k}`).classList.toggle("hidden", k !== t);
+          });
+        };
+      });
+
+      ["searchInput", "schoolFilter", "hideAlts"].forEach((id) => {
+        $(id).addEventListener("input", renderStudentPicker);
+      });
+      ["groupSearch", "groupSchool", "groupStep", "groupOrder", "groupHideAlts"].forEach((id) => {
+        $(id).addEventListener("input", renderGroups);
+        $(id).addEventListener("change", renderGroups);
+      });
+
+      $("btnSortAsc").onclick = () => {
+        selectedItems.sort((a, b) => a.height - b.height);
+        renderStage();
+      };
+      $("btnRandom").onclick = () => {
+        const pool = getFilteredStudents();
+        selectedItems = [...pool].sort(() => Math.random() - 0.5).slice(0, 5)
+          .map((s, i) => ({ ...s, kind: "student", zOrder: i + 1 }));
+        renderAll();
+      };
+      $("btnShortest").onclick = () => {
+        const pool = getFilteredStudents().sort((a, b) => a.height - b.height);
+        selectedItems = pool.slice(0, 5).map((s, i) => ({ ...s, kind: "student", zOrder: i + 1 }));
+        renderAll();
+      };
+      $("btnTallest").onclick = () => {
+        const pool = getFilteredStudents().sort((a, b) => b.height - a.height);
+        selectedItems = pool.slice(0, 5).map((s, i) => ({ ...s, kind: "student", zOrder: i + 1 }));
+        renderAll();
+      };
+      $("btnSaveImg").onclick = exportStageAsImage;
+      $("btnClear").onclick = () => {
+        selectedItems = [];
+        renderAll();
+      };
+
+      $("btnAddCustom").onclick = () => {
+        const name = $("customName").value.trim() || "선생님";
+        const height = parseInt($("customHeight").value, 10);
+        if (!height || height < 10 || height > 1000) {
+          alert("10~1000 사이의 키(cm)를 입력해 주세요.");
+          return;
+        }
+        const file = $("customImage").files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            addItemWithZ({
+              id: "custom-" + Date.now(),
+              kind: "custom-img",
+              name,
+              school: "직접 추가",
+              height,
+              portrait: reader.result,
+              autoTop: 0,
+              autoBottom: 1,
+            });
+            $("customName").value = "";
+            $("customHeight").value = "";
+            $("customImage").value = "";
+            renderAll();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          const baseMale = OBJECTS[0] || {
+            vbW: 56,
+            vbH: 173,
+            svg: `<circle cx="28" cy="11.5" r="10.5" fill="#64748b"/><path d="M16 25h24c6 0 10 5 11 13l3 45c0 4-5 5-6 1l-4-34-1 38 4 82c0 3-8 3-9 0l-6-62h-8l-6 62c-1 3-9 3-9 0l4-82-1-38-4 34c-1 4-6 3-6-1l3-45c1-8 5-13 11-13z" fill="#64748b"/>`
+          };
+          addItemWithZ({
+            id: "custom-" + Date.now(),
+            kind: "object",
+            name,
+            school: "커스텀",
+            height,
+            vbW: baseMale.vbW,
+            vbH: baseMale.vbH,
+            svg: baseMale.svg,
+          });
+          $("customName").value = "";
+          $("customHeight").value = "";
+          renderAll();
+        }
+      };
+
+      setupCalDrag($("calLineTop"), "top");
+      setupCalDrag($("calLineBottom"), "bottom");
+
+      $("calTopSlider").addEventListener("input", (e) => {
+        calDraft.top = Math.min(parseFloat(e.target.value) / 100, calDraft.bottom - 0.05);
+        updateCalUI();
+      });
+      $("calBottomSlider").addEventListener("input", (e) => {
+        calDraft.bottom = Math.max(parseFloat(e.target.value) / 100, calDraft.top + 0.05);
+        updateCalUI();
+      });
+
+      const closeCal = () => {
+        $("calModal").classList.add("hidden");
+        activeCalTarget = null;
+      };
+      $("calClose").onclick = closeCal;
+      $("calCancel").onclick = closeCal;
+
+      $("calReset").onclick = () => {
+        if (!activeCalTarget) return;
+        delete localCalibrations[String(activeCalTarget.id)];
+        saveLocalCalibrations();
+        const b = getBounds(activeCalTarget);
+        calDraft = { top: b.top, bottom: b.bottom };
+        updateCalUI();
+        renderStage();
+      };
+
+      $("calSave").onclick = () => {
+        if (!activeCalTarget) return;
+        localCalibrations[String(activeCalTarget.id)] = {
+          top: Number(calDraft.top.toFixed(4)),
+          bottom: Number(calDraft.bottom.toFixed(4)),
+          updatedAt: Date.now(),
+        };
+        saveLocalCalibrations();
+        closeCal();
+        renderStage();
+      };
+
+      $("btnExportCal").onclick = () => {
+        const merged = { ...FILE_CALIBRATIONS, ...localCalibrations };
+        const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "calibrations.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+      $("btnImportCal").onclick = () => $("importCalFile").click();
+      $("importCalFile").onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const now = Date.now();
+            Object.entries(parsed).forEach(([k, v]) => {
+              localCalibrations[k] = { ...v, updatedAt: v.updatedAt || now };
+            });
+            saveLocalCalibrations();
+            renderStage();
+            alert("보정 데이터를 불러왔습니다.");
+          } catch {
+            alert("올바른 JSON 파일이 아닙니다.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      };
+
+      window.addEventListener("resize", () => {
+        if (selectedItems.length > 0) renderStage();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
