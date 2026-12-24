@@ -19,6 +19,7 @@
       --grid-major: rgba(17, 24, 39, 0.14);
       --floor: #111827;
       --guide-line: rgba(37, 99, 235, 0.32);
+      --silhouette: #475569;
     }
 
     body.dark {
@@ -35,6 +36,7 @@
       --grid-major: rgba(255, 255, 255, 0.14);
       --floor: #e5e7eb;
       --guide-line: rgba(56, 189, 248, 0.35);
+      --silhouette: #94a3b8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -101,7 +103,7 @@
 
     .container {
       max-width: 1440px;
-      margin: 16px auto 48px;
+      margin: 16px auto 32px;
       padding: 0 16px;
     }
 
@@ -157,8 +159,37 @@
       border-color: var(--accent);
     }
     .btn-primary:hover:not(:disabled) { opacity: 0.9; border-color: var(--accent); }
+    .btn-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
     .btn-ghost { border-color: transparent; background: transparent; color: var(--muted); }
     .btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--border); }
+
+    /* 내 키 실루엣 빠른 추가 컨트롤 */
+    .self-quick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 4px 3px 9px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .self-quick input[type="number"] {
+      width: 68px;
+      padding: 3px 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: right;
+    }
+    .self-quick .btn {
+      padding: 4px 9px;
+      font-size: 0.8rem;
+    }
 
     .range-wrap {
       display: inline-flex;
@@ -623,6 +654,27 @@
       margin-bottom: 14px;
       font-size: 0.88rem;
     }
+
+    /* ================= 하단 저작권 푸터 ================= */
+    .site-footer {
+      max-width: 1440px;
+      margin: 0 auto 36px;
+      padding: 20px 16px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .site-footer p + p { margin-top: 4px; }
+    .site-footer strong { color: var(--text); font-weight: 600; }
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .site-footer a:hover { color: var(--accent); }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -663,6 +715,14 @@
               <input type="checkbox" id="chkGuides" />
               키 비교선
             </label>
+
+            <!-- 본인 키 자유 조절 성인 남성 실루엣 빠른 추가 -->
+            <div class="self-quick" title="본인 키를 입력하고 바로 실루엣으로 비교 (추가 후 숫자를 바꾸면 실시간 반영)">
+              <span>내 키</span>
+              <input type="number" id="myHeightInput" value="175" min="50" max="250" step="0.5" />
+              <span>cm</span>
+              <button class="btn" id="btnToggleSelf">+ 실루엣</button>
+            </div>
           </div>
 
           <div class="row">
@@ -721,12 +781,12 @@
         <div id="ptab-custom" class="hidden">
           <div class="row">
             <input type="text" id="customName" placeholder="이름 (예: 선생님, 내 강아지)" style="width: 190px;" />
-            <input type="number" id="customHeight" placeholder="키 (cm)" min="10" max="1000" style="width: 105px;" />
+            <input type="number" id="customHeight" placeholder="키 (cm)" min="10" max="1000" step="0.5" style="width: 105px;" />
             <input type="file" id="customImage" accept="image/*" style="font-size: 0.8rem;" />
             <button class="btn btn-primary" id="btnAddCustom">+ 스테이지에 추가</button>
           </div>
           <p style="font-size: 0.78rem; color: var(--muted); margin-top: 8px;">
-            이미지를 올리지 않으면 기본 성인 남성 일러스트로 추가됩니다. PNG/WEBP 이미지를 올리면 학생과 동일하게 발끝·정수리 보정 기능을 사용할 수 있습니다.
+            이미지를 올리지 않으면 간단한 성인 남성 실루엣으로 추가됩니다. PNG/WEBP 이미지를 올리면 학생과 동일하게 발끝·정수리 보정 기능을 사용할 수 있습니다.
           </p>
         </div>
       </div>
@@ -757,6 +817,21 @@
       <div class="card" id="groupContainer"></div>
     </section>
   </div>
+
+  <footer class="site-footer">
+    <p>
+      본 사이트는 비영리 목적의 비공식 팬 사이트입니다.
+    </p>
+    <p>
+      <strong>블루 아카이브 (Blue Archive)</strong>의 모든 캐릭터 일러스트 및 관련 지적재산권은
+      <strong>© NEXON Games Co., Ltd. &amp; NEXON Korea Corp. / Yostar, Inc.</strong>에 귀속되며,
+      콜라보레이션 캐릭터의 저작권은 각 원저작권자에게 있습니다.
+    </p>
+    <p>
+      학생 데이터 및 이미지 출처:
+      <a href="https://schaledb.com" target="_blank" rel="noopener noreferrer">SchaleDB</a>
+    </p>
+  </footer>
 
   <!-- 기준선 보정 모달 -->
   <div class="modal-backdrop hidden" id="calModal">
@@ -814,6 +889,18 @@
       return COLLAB_SCHOOLS.has(s) ? "콜라보" : s;
     }
 
+    /* 간단한 성인 남성 실루엣 (키 자유 조절용, 정확한 0~175 비율) */
+    const SELF_ID = "self-silhouette";
+    const SIMPLE_MALE_SILHOUETTE = {
+      vbW: 56,
+      vbH: 175,
+      useSilhouetteColor: true,
+      svg: `
+        <ellipse cx="28" cy="11" rx="8" ry="11"/>
+        <path d="M24.2 20 L31.8 20 L32.2 26.5 C39 27.5 45 29.5 47.5 34.5 C49.5 38.5 50.5 50 51.2 66 L52.5 85 C52.8 89 51 94 49 94.5 C47.2 95 46.2 92 46 88 L45.2 76 L43.5 50 L41.8 49 L40 76 C40.8 83 41.2 90 40.5 99 L39.6 134 L39 167 C40.5 169 41.8 171 42 173.5 C42 174.5 41 175 39.5 175 L31.2 175 C30.2 175 29.8 174 30 172.5 L30.8 166 L30 134 L28.5 99 L27.5 99 L26 134 L25.2 166 L26 172.5 C26.2 174 25.8 175 24.8 175 L16.5 175 C15 175 14 174.5 14 173.5 C14.2 171 15.5 169 17 167 L16.4 134 L15.5 99 C14.8 90 15.2 83 16 76 L14.2 49 L12.5 50 L10.8 76 L10 88 C9.8 92 8.8 95 7 94.5 C5 94 3.2 89 3.5 85 L4.8 66 C5.5 50 6.5 38.5 8.5 34.5 C11 29.5 17 27.5 23.8 26.5 Z"/>
+      `,
+    };
+
     const STUDENTS = (Array.isArray(window.BA_STUDENTS) ? window.BA_STUDENTS : []).map((s) => ({
       ...s,
       school: normalizeSchool(s.school),
@@ -824,6 +911,7 @@
     const OBJECTS = Array.isArray(window.BA_OBJECTS) ? window.BA_OBJECTS : [];
     const STAGE_PX = 460;
     const STORAGE_KEY = "ba_height_calibrations_v2";
+    const SELF_HEIGHT_KEY = "ba_self_height_cm";
 
     let selectedItems = [];
     let alignMode = "even"; // "center" | "even" | "left"
@@ -834,6 +922,11 @@
     let calDraft = { top: 0, bottom: 1 };
 
     const $ = (id) => document.getElementById(id);
+
+    function formatCm(val) {
+      const n = Math.round(Number(val) * 10) / 10;
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
 
     function loadLocalCalibrations() {
       try {
@@ -908,9 +1001,67 @@
       renderStage();
     }
 
+    /* 본인 실루엣 추가/제거/실시간 키 변경 */
+    function getValidSelfHeight() {
+      const raw = parseFloat($("myHeightInput").value);
+      if (!Number.isFinite(raw)) return null;
+      return Math.min(250, Math.max(50, Math.round(raw * 10) / 10));
+    }
+
+    function syncSelfButton() {
+      const hasSelf = selectedItems.some((x) => x.id === SELF_ID);
+      const btn = $("btnToggleSelf");
+      btn.textContent = hasSelf ? "실루엣 제거" : "+ 실루엣";
+      btn.classList.toggle("btn-active", hasSelf);
+    }
+
+    function toggleSelfSilhouette() {
+      const idx = selectedItems.findIndex((x) => x.id === SELF_ID);
+      if (idx >= 0) {
+        selectedItems.splice(idx, 1);
+        normalizeZOrders();
+        renderAll();
+        return;
+      }
+
+      const h = getValidSelfHeight();
+      if (h === null) {
+        alert("50~250 사이의 키(cm)를 입력해 주세요.");
+        return;
+      }
+      $("myHeightInput").value = formatCm(h);
+      localStorage.setItem(SELF_HEIGHT_KEY, String(h));
+
+      addItemWithZ({
+        id: SELF_ID,
+        kind: "object",
+        isSelf: true,
+        name: "나 (실루엣)",
+        school: "본인 키",
+        height: h,
+        ...SIMPLE_MALE_SILHOUETTE,
+      });
+      renderAll();
+    }
+
+    function updateSelfHeight(newHeight) {
+      const clamped = Math.min(250, Math.max(50, Math.round(newHeight * 10) / 10));
+      localStorage.setItem(SELF_HEIGHT_KEY, String(clamped));
+      const selfItem = selectedItems.find((x) => x.id === SELF_ID);
+      if (selfItem) {
+        selfItem.height = clamped;
+        renderStage();
+      }
+    }
+
     function init() {
       if (STUDENTS.length === 0) {
         $("dataError").classList.remove("hidden");
+      }
+
+      const savedSelfH = parseFloat(localStorage.getItem(SELF_HEIGHT_KEY));
+      if (Number.isFinite(savedSelfH) && savedSelfH >= 50 && savedSelfH <= 250) {
+        $("myHeightInput").value = formatCm(savedSelfH);
       }
 
       const schools = [...new Set(STUDENTS.map((s) => s.school))].sort((a, b) => {
@@ -990,6 +1141,7 @@
 
     function renderStage() {
       normalizeZOrders();
+      syncSelfButton();
       const cfg = getScaleConfig();
       renderRuler(cfg);
 
@@ -1030,6 +1182,9 @@
           svg.style.height = `${imgHeightPx}px`;
           svg.style.width = `${svgWidthPx}px`;
           svg.style.bottom = `${imgBottomPx}px`;
+          if (item.useSilhouetteColor) {
+            svg.style.fill = "var(--silhouette)";
+          }
           svg.innerHTML = item.svg;
           slot.appendChild(svg);
         } else {
@@ -1047,7 +1202,7 @@
         const marker = document.createElement("div");
         marker.className = "head-marker";
         marker.style.bottom = `${exactHeightPx}px`;
-        marker.innerHTML = `<div class="head-tag">${item.height}cm</div><div class="head-tick"></div>`;
+        marker.innerHTML = `<div class="head-tag">${formatCm(item.height)}cm</div><div class="head-tick"></div>`;
         slot.appendChild(marker);
 
         const label = document.createElement("div");
@@ -1084,7 +1239,18 @@
 
         const row2 = document.createElement("div");
         row2.className = "action-row";
-        if (item.kind !== "object") {
+        if (item.isSelf) {
+          row2.appendChild(mkBtn("-1cm", "키 1cm 줄이기", () => {
+            const nextH = Math.max(50, Math.round((item.height - 1) * 10) / 10);
+            $("myHeightInput").value = formatCm(nextH);
+            updateSelfHeight(nextH);
+          }));
+          row2.appendChild(mkBtn("+1cm", "키 1cm 늘리기", () => {
+            const nextH = Math.min(250, Math.round((item.height + 1) * 10) / 10);
+            $("myHeightInput").value = formatCm(nextH);
+            updateSelfHeight(nextH);
+          }));
+        } else if (item.kind !== "object") {
           row2.appendChild(mkBtn("보정", "정수리/발바닥 기준선 보정", () => openCalibration(item)));
         }
         row2.appendChild(mkBtn("제거", "스테이지에서 제거", () => removeItem(item.id), "del"));
@@ -1157,9 +1323,10 @@
       });
     }
 
-    async function loadExportDrawable(item, targetW, targetH, dpr, revokeList) {
+    async function loadExportDrawable(item, targetW, targetH, dpr, silhouetteColor, revokeList) {
       if (item.kind === "object") {
-        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${item.vbW} ${item.vbH}" width="${Math.max(1, Math.ceil(targetW * dpr))}" height="${Math.max(1, Math.ceil(targetH * dpr))}">${item.svg}</svg>`;
+        const fillAttr = item.useSilhouetteColor ? ` fill="${silhouetteColor}"` : "";
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${item.vbW} ${item.vbH}" width="${Math.max(1, Math.ceil(targetW * dpr))}" height="${Math.max(1, Math.ceil(targetH * dpr))}"${fillAttr}>${item.svg}</svg>`;
         const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
         const objUrl = URL.createObjectURL(blob);
         revokeList.push(objUrl);
@@ -1171,7 +1338,6 @@
         return await loadBitmapFromUrl(src);
       }
 
-      // 캐시된 non-CORS 응답 충돌을 피하기 위해 fetch로 Blob 우선 로드
       try {
         const res = await fetch(src, { mode: "cors", cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1180,7 +1346,6 @@
         revokeList.push(objUrl);
         return await loadBitmapFromUrl(objUrl);
       } catch {
-        // Fallback: crossOrigin="anonymous"로 재시도
         return await new Promise((resolve, reject) => {
           const img = new Image();
           img.crossOrigin = "anonymous";
@@ -1221,14 +1386,13 @@
           gridMajor: cs.getPropertyValue("--grid-major").trim() || "rgba(17,24,39,0.14)",
           floor: cs.getPropertyValue("--floor").trim() || "#111827",
           guideLine: cs.getPropertyValue("--guide-line").trim() || "rgba(37,99,235,0.32)",
+          silhouette: cs.getPropertyValue("--silhouette").trim() || "#475569",
         };
 
-        // 텍스트 너비 측정용 임시 컨텍스트
         const measureCtx = document.createElement("canvas").getContext("2d");
         const fontSans = "'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         const fontMono = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
-        // 1. 각 아이템 크기 계산 및 이미지 로드
         const prepared = [];
         for (let i = 0; i < selectedItems.length; i++) {
           const item = selectedItems[i];
@@ -1245,7 +1409,7 @@
             slotW = Math.max(Math.round(baseSlotWidth * 0.72), Math.round(targetW + 24));
           }
 
-          const drawable = await loadExportDrawable(item, targetW, imgHeightPx, DPR, revokeList);
+          const drawable = await loadExportDrawable(item, targetW, imgHeightPx, DPR, theme.silhouette, revokeList);
           const drawW = item.kind === "object"
             ? targetW
             : (drawable.naturalWidth / Math.max(1, drawable.naturalHeight)) * imgHeightPx;
@@ -1273,7 +1437,6 @@
           });
         }
 
-        // 2. X 좌표 배치 및 왼쪽 정렬 시 자동 크롭 계산
         const rulerWidth = 64;
         const padLeft = 96;
         const padRight = 56;
@@ -1286,14 +1449,12 @@
         let canvasW = stageVisibleW;
 
         if (alignMode === "left" || isOverflow) {
-          // 왼쪽 정렬: 캐릭터 수와 실제 폭에 맞춰 우측 여백 자동 자르기
           let cursor = padLeft;
           prepared.forEach((p) => {
             p.centerX = cursor + p.slotW / 2;
             cursor += p.slotW + gapPx;
           });
 
-          // 첫 캐릭터 날개 등이 좌측 눈금자를 침범하면 전체를 살짝 우측으로 밀어 보호
           const minLeftEdge = Math.min(...prepared.map((p) => p.centerX - p.visualHalfW));
           if (minLeftEdge < rulerWidth + 16) {
             const shift = (rulerWidth + 16) - minLeftEdge;
@@ -1312,7 +1473,6 @@
           const maxRightEdge = Math.max(...prepared.map((p) => p.centerX + p.visualHalfW));
           canvasW = Math.max(stageVisibleW, Math.ceil(maxRightEdge + 36));
         } else {
-          // 균등 분할 (even)
           const freeSpace = availWidth - totalSlotsWidth;
           const evenGap = freeSpace / (prepared.length + 1);
           let cursor = padLeft + evenGap;
@@ -1324,7 +1484,6 @@
           canvasW = Math.max(stageVisibleW, Math.ceil(maxRightEdge + 36));
         }
 
-        // 3. 상·하단 여백 계산 (헤일로/모자 안 잘리게 자동 확보)
         const highestAboveFloor = Math.max(
           STAGE_PX,
           ...prepared.map((p) => Math.max(p.imgTopAboveFloor, p.exactHeightPx + 30))
@@ -1334,18 +1493,15 @@
         const floorY = padTop + STAGE_PX;
         const canvasH = floorY + padBottom;
 
-        // 4. 캔버스 생성 및 렌더링
         const canvas = document.createElement("canvas");
         canvas.width = Math.round(canvasW * DPR);
         canvas.height = Math.round(canvasH * DPR);
         const ctx = canvas.getContext("2d");
         ctx.scale(DPR, DPR);
 
-        // 배경
         ctx.fillStyle = theme.stageBg;
         ctx.fillRect(0, 0, canvasW, canvasH);
 
-        // 눈금선 및 좌측 축 라벨
         ctx.font = `500 11px ${fontMono}`;
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
@@ -1373,7 +1529,6 @@
           }
         }
 
-        // 키 비교선 옵션
         if (showGuides) {
           ctx.save();
           ctx.strokeStyle = theme.guideLine;
@@ -1389,11 +1544,9 @@
           ctx.restore();
         }
 
-        // 0cm 바닥선
         ctx.fillStyle = theme.floor;
         ctx.fillRect(rulerWidth - 2, floorY - 1, canvasW - rulerWidth - 14, 2);
 
-        // 캐릭터/오브젝트 그리기 (zOrder 순서대로!)
         const byLayer = [...prepared].sort((a, b) => (a.item.zOrder || 0) - (b.item.zOrder || 0));
         byLayer.forEach((p) => {
           const imgTopY = floorY - p.imgTopAboveFloor;
@@ -1401,15 +1554,12 @@
           ctx.drawImage(p.drawable, imgLeftX, imgTopY, p.drawW, p.imgHeightPx);
         });
 
-        // 정수리 키 배지 + 눈금선
         prepared.forEach((p) => {
           const headY = floorY - p.exactHeightPx;
-          // 파란 정수리 틱
           ctx.fillStyle = theme.accent;
           ctx.fillRect(p.centerX - 22, headY - 0.75, 44, 1.5);
 
-          // 키 배지
-          const tagText = `${p.item.height}cm`;
+          const tagText = `${formatCm(p.item.height)}cm`;
           ctx.font = `700 11.5px ${fontSans}`;
           const tw = ctx.measureText(tagText).width;
           const pillW = tw + 14;
@@ -1430,7 +1580,6 @@
           ctx.fillText(tagText, p.centerX, pillY + pillH / 2 + 0.5);
         });
 
-        // 하단 이름/학원 라벨
         prepared.forEach((p) => {
           const boxW = p.labelW;
           const boxH = 38;
@@ -1452,7 +1601,6 @@
           ctx.fillText(p.item.school, p.centerX, boxY + 29, 164);
         });
 
-        // PNG 다운로드
         const now = new Date();
         const pad2 = (n) => String(n).padStart(2, "0");
         const stamp = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}_${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
@@ -1521,9 +1669,9 @@
       bar.innerHTML = `
         <span>대상: <strong>${selectedItems.length}</strong></span>
         <span>평균: <strong>${avg}cm</strong></span>
-        <span>최소: <strong>${s.name} (${min}cm)</strong></span>
-        <span>최대: <strong>${t.name} (${max}cm)</strong></span>
-        <span>키 차이: <strong>${max - min}cm</strong></span>
+        <span>최소: <strong>${s.name} (${formatCm(min)}cm)</strong></span>
+        <span>최대: <strong>${t.name} (${formatCm(max)}cm)</strong></span>
+        <span>키 차이: <strong>${formatCm(max - min)}cm</strong></span>
       `;
     }
 
@@ -1654,7 +1802,7 @@
       const b = getBounds(item);
       calDraft = { top: b.top, bottom: b.bottom };
 
-      $("calTitle").textContent = `${item.name} (${item.height}cm) 기준선 보정`;
+      $("calTitle").textContent = `${item.name} (${formatCm(item.height)}cm) 기준선 보정`;
       $("calImg").src = item.portrait;
       updateCalUI();
       $("calModal").classList.remove("hidden");
@@ -1738,6 +1886,20 @@
         renderStage();
       });
 
+      // 내 키 실루엣 빠른 추가 & 실시간 키 조절
+      $("btnToggleSelf").onclick = toggleSelfSilhouette;
+      $("myHeightInput").addEventListener("input", () => {
+        const raw = parseFloat($("myHeightInput").value);
+        if (Number.isFinite(raw) && raw >= 50 && raw <= 250) {
+          updateSelfHeight(raw);
+        }
+      });
+      $("myHeightInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !selectedItems.some((x) => x.id === SELF_ID)) {
+          toggleSelfSilhouette();
+        }
+      });
+
       $("pickerTabs").querySelectorAll(".sub-tab").forEach((btn) => {
         btn.onclick = () => {
           $("pickerTabs").querySelectorAll(".sub-tab").forEach((b) => b.classList.remove("active"));
@@ -1785,8 +1947,8 @@
 
       $("btnAddCustom").onclick = () => {
         const name = $("customName").value.trim() || "선생님";
-        const height = parseInt($("customHeight").value, 10);
-        if (!height || height < 10 || height > 1000) {
+        const height = parseFloat($("customHeight").value);
+        if (!Number.isFinite(height) || height < 10 || height > 1000) {
           alert("10~1000 사이의 키(cm)를 입력해 주세요.");
           return;
         }
@@ -1799,7 +1961,7 @@
               kind: "custom-img",
               name,
               school: "직접 추가",
-              height,
+              height: Math.round(height * 10) / 10,
               portrait: reader.result,
               autoTop: 0,
               autoBottom: 1,
@@ -1811,20 +1973,13 @@
           };
           reader.readAsDataURL(file);
         } else {
-          const baseMale = OBJECTS[0] || {
-            vbW: 56,
-            vbH: 173,
-            svg: `<circle cx="28" cy="11.5" r="10.5" fill="#64748b"/><path d="M16 25h24c6 0 10 5 11 13l3 45c0 4-5 5-6 1l-4-34-1 38 4 82c0 3-8 3-9 0l-6-62h-8l-6 62c-1 3-9 3-9 0l4-82-1-38-4 34c-1 4-6 3-6-1l3-45c1-8 5-13 11-13z" fill="#64748b"/>`
-          };
           addItemWithZ({
             id: "custom-" + Date.now(),
             kind: "object",
             name,
             school: "커스텀",
-            height,
-            vbW: baseMale.vbW,
-            vbH: baseMale.vbH,
-            svg: baseMale.svg,
+            height: Math.round(height * 10) / 10,
+            ...SIMPLE_MALE_SILHOUETTE,
           });
           $("customName").value = "";
           $("customHeight").value = "";
