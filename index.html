@@ -296,7 +296,6 @@
       z-index: 2;
     }
 
-    /* 캐릭터 슬롯: z-index는 실제 레이어 순서를 유지 */
     .char-slot {
       position: relative;
       height: 0;
@@ -435,6 +434,8 @@
       color: var(--muted);
       font-size: 0.92rem;
       pointer-events: none;
+      text-align: center;
+      padding: 0 24px;
     }
 
     /* ================= 하단 선택 패널 ================= */
@@ -545,6 +546,370 @@
       color: var(--muted);
     }
     .group-list { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; }
+
+    /* ================= 키 맞추기 미니게임 ================= */
+    .game-school-panel {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .game-school-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .game-school-head .btn {
+      padding: 3px 8px;
+      font-size: 0.75rem;
+    }
+    .game-school-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .school-pill:hover { border-color: var(--accent); color: var(--text); }
+    .school-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .school-pill span {
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+
+    .game-stage-outer {
+      position: relative;
+      height: 600px;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+    }
+    .game-stage-outer.panning { cursor: grabbing; }
+
+    .game-floating-tools {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      background: var(--stage-bg-alpha);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 6px;
+      backdrop-filter: blur(6px);
+      cursor: default;
+    }
+    .game-floating-tools .btn {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+    }
+    .game-tool-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    .game-ruler-axis {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 58px;
+      pointer-events: none;
+      z-index: 35;
+      background: linear-gradient(90deg, var(--stage-bg) 78%, transparent 100%);
+      transition: opacity 0.2s;
+    }
+    .game-ruler-axis .axis-label {
+      transform: translateY(-50%);
+    }
+
+    .game-camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .game-ruler-area {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 86px;
+      height: 430px;
+    }
+    .game-floor-line {
+      position: absolute;
+      bottom: -1px;
+      left: -2600px;
+      right: -2600px;
+      height: 2px;
+      background: var(--floor);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .game-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 0;
+    }
+    .game-grid-lines .grid-line {
+      left: -2600px;
+      right: -2600px;
+    }
+
+    .game-duel-row {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+    .game-slot {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      height: 0;
+      width: 0;
+    }
+    .game-img {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: none;
+      max-height: none;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+    }
+    .game-img.movable-x {
+      cursor: ew-resize;
+    }
+    .game-img.movable-x:hover {
+      filter: drop-shadow(0 0 8px rgba(100, 116, 139, 0.35));
+    }
+    .game-img.draggable {
+      cursor: move;
+    }
+    .game-img.draggable:hover {
+      filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.32));
+    }
+    .game-img.ghost {
+      opacity: 0.28;
+      filter: grayscale(65%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .game-img.actual {
+      z-index: 4;
+      cursor: ew-resize;
+    }
+
+    .game-label-drag {
+      cursor: ew-resize;
+      touch-action: none;
+    }
+    .game-label-drag:hover {
+      outline: 1px dashed var(--accent);
+    }
+
+    .game-drag-handle {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: ns-resize;
+      touch-action: none;
+      z-index: 20;
+      padding: 12px 24px 0;
+    }
+    .game-drag-pill {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-bottom: 4px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+    .game-drag-bar {
+      width: 112px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .game-guess-line {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      border-top: 2px dashed #f59e0b;
+      pointer-events: none;
+      z-index: 16;
+    }
+    .game-guess-pill {
+      position: absolute;
+      left: 100%;
+      top: 0;
+      transform: translate(6px, -50%);
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .game-actual-line {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      border-top: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 18;
+    }
+    .game-actual-pill {
+      position: absolute;
+      right: 100%;
+      top: 0;
+      transform: translate(-6px, -50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .game-role-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .game-role-badge.target {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .game-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .grade-perfect { background: #dbeafe; color: #1d4ed8; }
+    .grade-great { background: #dcfce7; color: #15803d; }
+    .grade-good { background: #fef3c7; color: #b45309; }
+    .grade-miss { background: #fee2e2; color: #b91c1c; }
+    body.dark .grade-perfect { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    body.dark .grade-great { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    body.dark .grade-good { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    body.dark .grade-miss { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .game-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .summary-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .summary-stat .lbl { font-size: 0.76rem; color: var(--muted); }
+    .summary-stat .val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      font-size: 0.84rem;
+    }
+    .history-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .history-pair img {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--surface);
+    }
 
     /* ================= 기준선 보정 모달 ================= */
     .modal-backdrop {
@@ -685,6 +1050,7 @@
       <div class="seg" id="mainTabSeg">
         <button class="active" data-tab="mugshot">머그샷 비교</button>
         <button data-tab="group">키별 모아보기</button>
+        <button data-tab="game">키 맞추기 게임</button>
       </div>
       <button class="btn" id="btnTheme">다크 모드</button>
     </div>
@@ -696,6 +1062,7 @@
       같은 폴더에서 <code>python fetch_students.py</code>를 먼저 실행한 뒤 새로고침해 주세요.
     </div>
 
+    <!-- ==================== 탭 1: 머그샷 비교 ==================== -->
     <section id="tab-mugshot">
       <div class="card">
         <div class="toolbar">
@@ -716,7 +1083,6 @@
               키 비교선
             </label>
 
-            <!-- 본인 키 자유 조절 성인 남성 실루엣 빠른 추가 -->
             <div class="self-quick" title="본인 키를 입력하고 바로 실루엣으로 비교 (추가 후 숫자를 바꾸면 실시간 반영)">
               <span>내 키</span>
               <input type="number" id="myHeightInput" value="175" min="50" max="250" step="0.5" />
@@ -792,6 +1158,7 @@
       </div>
     </section>
 
+    <!-- ==================== 탭 2: 키별 모아보기 ==================== -->
     <section id="tab-group" class="hidden">
       <div class="card">
         <div class="row">
@@ -815,6 +1182,96 @@
         </div>
       </div>
       <div class="card" id="groupContainer"></div>
+    </section>
+
+    <!-- ==================== 탭 3: 키 맞추기 미니게임 ==================== -->
+    <section id="tab-game" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="row">
+            <div class="seg" id="gameModeSeg">
+              <button class="active" data-mode="challenge">5라운드 챌린지</button>
+              <button data-mode="endless">무한 모드</button>
+            </div>
+            <div class="seg" id="gameDiffSeg">
+              <button class="active" data-diff="normal" title="두 학생 모두 키를 숨깁니다">노말 (비공개)</button>
+              <button data-diff="easy" title="왼쪽 고정 학생의 키만 공개합니다">이지 (기준 키 공개)</button>
+            </div>
+            <button class="btn" id="btnGameSchoolFilter" title="출제할 학원 선택 (기본: 콜라보 제외)">학원 필터: 콜라보 제외 ▾</button>
+            <label class="check-wrap" title="선택된 학원 중 수동 보정이 완료된 학생만 출제합니다">
+              <input type="checkbox" id="gameCalOnly" />
+              보정 완료 학생만 (<span id="gameCalCount">0</span>명)
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="btnGameRestart">새 게임</button>
+          </div>
+        </div>
+
+        <!-- 접이식 학원 필터 패널 (기본: 콜라보만 제외) -->
+        <div class="game-school-panel hidden" id="gameSchoolPanel">
+          <div class="game-school-head">
+            <span>출제 대상 학생: <strong id="gamePoolCount" style="color:var(--text);">0명</strong></span>
+            <div class="row" style="gap:5px;">
+              <button class="btn" id="btnSchoolNoCollab">콜라보 제외</button>
+              <button class="btn" id="btnSchoolAll">전체 선택</button>
+              <button class="btn" id="btnSchoolNone">전체 해제</button>
+            </div>
+          </div>
+          <div class="game-school-list" id="gameSchoolList"></div>
+        </div>
+
+        <div class="stats" id="gameHud"></div>
+      </div>
+
+      <!-- 플레이 / 결과 공개 스테이지 -->
+      <div id="gamePlayArea">
+        <div class="game-stage-outer" id="gameStageOuter">
+          <div class="game-ruler-axis" id="gameRulerAxis"></div>
+
+          <!-- 우측 상단 확대/축소 & 배치 퀵 도구 -->
+          <div class="game-floating-tools" id="gameFloatingTools">
+            <button class="btn" id="btnGameZoomOut" title="축소 (-)">−</button>
+            <button class="btn" id="btnGameZoomReset" title="화면 100%로 복원 (0)">100%</button>
+            <button class="btn" id="btnGameZoomIn" title="확대 (+)">+</button>
+            <span class="game-tool-sep"></span>
+            <button class="btn" id="btnGameBringClose" title="두 캐릭터를 가까이 붙이거나 겹쳐 보기">붙이기</button>
+            <button class="btn" id="btnGameSwapLayer" title="겹쳤을 때 앞/뒤 순서 바꾸기">앞/뒤</button>
+            <button class="btn" id="btnGameResetView" title="캐릭터 위치와 화면 확대 초기화">초기화</button>
+          </div>
+
+          <div class="game-camera" id="gameCamera">
+            <div class="game-ruler-area" id="gameRulerArea">
+              <div class="game-grid-lines" id="gameGridLines"></div>
+              <div class="game-floor-line"></div>
+              <div class="game-duel-row" id="gameDuelRow"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="game-action-bar">
+            <div id="gamePromptArea" style="font-size: 0.86rem;"></div>
+            <div class="row" id="gameControlsPlaying">
+              <button class="btn btn-primary" id="btnGameSubmit">정답 확인 (Space)</button>
+            </div>
+            <div class="row hidden" id="gameControlsRevealed">
+              <button class="btn" id="btnGameCompare" title="이 두 학생을 머그샷 비교 탭으로 보내기">머그샷에서 보기</button>
+              <button class="btn btn-primary" id="btnGameNext">다음 라운드 (Space)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5라운드 최종 결과 요약 -->
+      <div class="card hidden" id="gameSummaryCard">
+        <div class="toolbar">
+          <h2 style="font-size: 1.1rem; font-weight: 800;">5라운드 챌린지 결과</h2>
+          <button class="btn btn-primary" id="btnGamePlayAgain">다시 도전</button>
+        </div>
+        <div class="game-summary-grid" id="gameSummaryStats"></div>
+        <div class="history-list" id="gameSummaryHistory"></div>
+      </div>
     </section>
   </div>
 
@@ -905,14 +1362,26 @@
       ...s,
       school: normalizeSchool(s.school),
     }));
+    const ALL_SCHOOLS = [...new Set(STUDENTS.map((s) => s.school))].sort((a, b) => {
+      if (a === "콜라보") return 1;
+      if (b === "콜라보") return -1;
+      return a.localeCompare(b, "ko");
+    });
+
     const FILE_CALIBRATIONS = (window.BA_CALIBRATIONS && typeof window.BA_CALIBRATIONS === "object")
       ? window.BA_CALIBRATIONS
       : {};
     const OBJECTS = Array.isArray(window.BA_OBJECTS) ? window.BA_OBJECTS : [];
     const STAGE_PX = 460;
+    const GAME_TOP_PAD = 86;
+    const GAME_STAGE_PX = 430;
+    const GAME_FLOOR_Y = GAME_TOP_PAD + GAME_STAGE_PX;
+    const CHALLENGE_ROUNDS = 5;
     const STORAGE_KEY = "ba_height_calibrations_v2";
     const SELF_HEIGHT_KEY = "ba_self_height_cm";
+    const GAME_BEST_KEY = "ba_height_game_best_v1";
 
+    let activeMainTab = "mugshot";
     let selectedItems = [];
     let alignMode = "even"; // "center" | "even" | "left"
     let baseSlotWidth = 210;
@@ -920,6 +1389,31 @@
     let localCalibrations = loadLocalCalibrations();
     let activeCalTarget = null;
     let calDraft = { top: 0, bottom: 1 };
+
+    /* 미니게임 상태 (기본 학원 필터: 콜라보만 제외) */
+    const gameState = {
+      mode: "challenge", // "challenge" | "endless"
+      difficulty: "normal", // "normal" | "easy"
+      calOnly: false,
+      selectedSchools: new Set(ALL_SCHOOLS.filter((s) => s !== "콜라보")),
+      phase: "idle", // "idle" | "empty" | "playing" | "revealed" | "summary"
+      round: 0,
+      totalScore: 0,
+      fixed: null,
+      target: null,
+      pxPerCm: 2.0,
+      guessCm: 150,
+      minGuessCm: 90,
+      maxGuessCm: 220,
+      fixedX: -150,
+      targetX: 150,
+      targetOnTop: true,
+      viewZoom: 1,
+      viewPanX: 0,
+      viewPanY: 0,
+      history: [],
+      lastResult: null,
+    };
 
     const $ = (id) => document.getElementById(id);
 
@@ -937,6 +1431,23 @@
     }
     function saveLocalCalibrations() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(localCalibrations));
+    }
+
+    function loadBestScores() {
+      try {
+        return JSON.parse(localStorage.getItem(GAME_BEST_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+    function saveBestScore(diff, score) {
+      const best = loadBestScores();
+      if (!best[diff] || score > best[diff]) {
+        best[diff] = score;
+        localStorage.setItem(GAME_BEST_KEY, JSON.stringify(best));
+        return true;
+      }
+      return false;
     }
 
     function getBounds(item) {
@@ -1064,12 +1575,7 @@
         $("myHeightInput").value = formatCm(savedSelfH);
       }
 
-      const schools = [...new Set(STUDENTS.map((s) => s.school))].sort((a, b) => {
-        if (a === "콜라보") return 1;
-        if (b === "콜라보") return -1;
-        return a.localeCompare(b, "ko");
-      });
-      schools.forEach((sch) => {
+      ALL_SCHOOLS.forEach((sch) => {
         [$("schoolFilter"), $("groupSchool")].forEach((sel) => {
           const opt = document.createElement("option");
           opt.value = sch;
@@ -1082,6 +1588,7 @@
       $("rulerArea").style.height = `${STAGE_PX}px`;
 
       bindEvents();
+      updateGameSchoolUI();
       renderAll();
     }
 
@@ -1627,6 +2134,683 @@
       }
     }
 
+    /* ================= 키 맞추기 미니게임 로직 ================= */
+    function getGamePool() {
+      const basePool = STUDENTS.filter(
+        (s) => !s.sameHeightAlt && gameState.selectedSchools.has(s.school)
+      );
+      if (!gameState.calOnly) return basePool;
+      return basePool.filter((s) => getBounds(s).isManual);
+    }
+
+    function updateGameCalCount() {
+      const count = STUDENTS.filter(
+        (s) => !s.sameHeightAlt && gameState.selectedSchools.has(s.school) && getBounds(s).isManual
+      ).length;
+      $("gameCalCount").textContent = count;
+    }
+
+    function getSchoolFilterLabel() {
+      const sel = gameState.selectedSchools;
+      const total = ALL_SCHOOLS.length;
+      if (total === 0 || sel.size === 0) return "학원 필터: 없음";
+      if (sel.size === total) return "학원 필터: 전체";
+      if (
+        ALL_SCHOOLS.includes("콜라보") &&
+        sel.size === total - 1 &&
+        !sel.has("콜라보")
+      ) {
+        return "학원 필터: 콜라보 제외";
+      }
+      if (sel.size === 1) {
+        return `학원 필터: ${[...sel][0]}`;
+      }
+      return `학원 필터: ${sel.size}개 학원`;
+    }
+
+    function updateGameSchoolUI() {
+      const isOpen = !$("gameSchoolPanel").classList.contains("hidden");
+      const btn = $("btnGameSchoolFilter");
+      btn.textContent = `${getSchoolFilterLabel()} ${isOpen ? "▴" : "▾"}`;
+      btn.classList.toggle("btn-active", isOpen);
+
+      const listEl = $("gameSchoolList");
+      listEl.innerHTML = "";
+
+      const schoolCounts = new Map();
+      STUDENTS.forEach((s) => {
+        if (s.sameHeightAlt) return;
+        schoolCounts.set(s.school, (schoolCounts.get(s.school) || 0) + 1);
+      });
+
+      ALL_SCHOOLS.forEach((sch) => {
+        const pill = document.createElement("button");
+        const active = gameState.selectedSchools.has(sch);
+        pill.className = "school-pill" + (active ? " active" : "");
+        pill.innerHTML = `${sch}<span>${schoolCounts.get(sch) || 0}</span>`;
+        pill.onclick = () => {
+          if (gameState.selectedSchools.has(sch)) {
+            gameState.selectedSchools.delete(sch);
+          } else {
+            gameState.selectedSchools.add(sch);
+          }
+          updateGameSchoolUI();
+          if (activeMainTab === "game") startNewGame();
+        };
+        listEl.appendChild(pill);
+      });
+
+      updateGameCalCount();
+      $("gamePoolCount").textContent = `${getGamePool().length}명`;
+    }
+
+    function getDefaultGameSpread() {
+      const w = $("gameStageOuter").clientWidth || 900;
+      return Math.min(165, Math.max(90, Math.round((w - 140) * 0.22)));
+    }
+
+    function resetGameCamera(resetPositions = false) {
+      gameState.viewZoom = 1;
+      gameState.viewPanX = 0;
+      gameState.viewPanY = 0;
+      if (resetPositions) {
+        const spread = getDefaultGameSpread();
+        gameState.fixedX = -spread;
+        gameState.targetX = spread;
+        gameState.targetOnTop = true;
+      }
+      updateGameCamera();
+      updateGameSlots();
+    }
+
+    function zoomGameAt(mx, my, factor) {
+      const oldZoom = gameState.viewZoom;
+      const newZoom = Math.min(3.5, Math.max(0.5, Math.round(oldZoom * factor * 100) / 100));
+      if (newZoom === oldZoom) return;
+
+      const wx = (mx - gameState.viewPanX) / oldZoom;
+      const wy = (my - gameState.viewPanY) / oldZoom;
+      gameState.viewZoom = newZoom;
+      gameState.viewPanX = mx - wx * newZoom;
+      gameState.viewPanY = my - wy * newZoom;
+      updateGameCamera();
+    }
+
+    function zoomGameCenter(factor) {
+      const outer = $("gameStageOuter");
+      const mx = (outer.clientWidth || 800) / 2;
+      const my = (outer.clientHeight || 600) * 0.55;
+      zoomGameAt(mx, my, factor);
+    }
+
+    function updateGameCamera() {
+      const cam = $("gameCamera");
+      cam.style.transform = `translate(${gameState.viewPanX}px, ${gameState.viewPanY}px) scale(${gameState.viewZoom})`;
+      $("btnGameZoomReset").textContent = `${Math.round(gameState.viewZoom * 100)}%`;
+      renderGameRulerAxis();
+    }
+
+    function updateGameSlots() {
+      const fSlot = $("gameFixedSlot");
+      const tSlot = $("gameTargetSlot");
+      if (fSlot) {
+        fSlot.style.transform = `translateX(${gameState.fixedX}px)`;
+        fSlot.style.zIndex = gameState.targetOnTop ? "10" : "20";
+      }
+      if (tSlot) {
+        tSlot.style.transform = `translateX(${gameState.targetX}px)`;
+        tSlot.style.zIndex = gameState.targetOnTop ? "20" : "10";
+      }
+    }
+
+    function clampCharX(val) {
+      return Math.min(1200, Math.max(-1200, Math.round(val)));
+    }
+
+    function startNewGame() {
+      updateGameSchoolUI();
+      const pool = getGamePool();
+
+      $("gameSummaryCard").classList.add("hidden");
+      $("gamePlayArea").classList.remove("hidden");
+
+      if (pool.length < 2) {
+        gameState.phase = "empty";
+        gameState.round = 0;
+        gameState.totalScore = 0;
+        gameState.history = [];
+        gameState.fixed = null;
+        gameState.target = null;
+        gameState.lastResult = null;
+
+        renderGameGridLines(false);
+        renderGameRulerAxis();
+        renderGameHud();
+        $("gameDuelRow").innerHTML = `<div class="empty-state">출제 가능한 학생이 2명 이상 필요합니다.<br />상단의 학원 필터 또는 '보정 완료 학생만' 옵션을 조정해 주세요.</div>`;
+        $("gameControlsPlaying").classList.add("hidden");
+        $("gameControlsRevealed").classList.add("hidden");
+        $("gamePromptArea").textContent = "선택된 조건에 맞는 학생이 2명 미만입니다.";
+        return;
+      }
+
+      gameState.round = 0;
+      gameState.totalScore = 0;
+      gameState.history = [];
+      gameState.lastResult = null;
+      nextGameRound();
+    }
+
+    function nextGameRound() {
+      const pool = getGamePool();
+      if (pool.length < 2) {
+        startNewGame();
+        return;
+      }
+
+      const prevIds = new Set(
+        gameState.history.slice(-2).flatMap((h) => [h.fixed.id, h.target.id])
+      );
+      const fresh = pool.filter((s) => !prevIds.has(s.id));
+      const pickPool = fresh.length >= 2 ? fresh : pool;
+
+      const fixed = pickPool[Math.floor(Math.random() * pickPool.length)];
+      const candidates = pickPool.filter(
+        (s) => s.id !== fixed.id && (s.baseName !== fixed.baseName || s.height !== fixed.height)
+      );
+      const fallback = pool.filter((s) => s.id !== fixed.id);
+      const targetList = candidates.length > 0 ? candidates : fallback;
+      const target = targetList[Math.floor(Math.random() * targetList.length)];
+
+      // 눈대중 꼼수 방지: 고정 캐릭터가 205~255px 사이 랜덤 높이를 갖도록 배율 동적 설정
+      const desiredFixedPx = 205 + Math.random() * 50;
+      const pxPerCm = desiredFixedPx / fixed.height;
+      const minGuessCm = 90;
+      const maxGuessCm = Math.min(230, Math.max(target.height + 25, Math.floor((GAME_STAGE_PX + 10) / pxPerCm)));
+
+      let guessCm;
+      const goHigher = Math.random() < 0.5;
+      const offset = 15 + Math.random() * 18;
+      if (goHigher && target.height + offset <= maxGuessCm - 5) {
+        guessCm = target.height + offset;
+      } else if (target.height - offset >= minGuessCm + 5) {
+        guessCm = target.height - offset;
+      } else {
+        guessCm = target.height + offset;
+      }
+      guessCm = Math.round(Math.min(maxGuessCm, Math.max(minGuessCm, guessCm)) * 2) / 2;
+
+      const spread = getDefaultGameSpread();
+      gameState.round += 1;
+      gameState.phase = "playing";
+      gameState.fixed = fixed;
+      gameState.target = target;
+      gameState.pxPerCm = pxPerCm;
+      gameState.minGuessCm = minGuessCm;
+      gameState.maxGuessCm = maxGuessCm;
+      gameState.guessCm = guessCm;
+      gameState.fixedX = -spread;
+      gameState.targetX = spread;
+      gameState.targetOnTop = true;
+      gameState.viewZoom = 1;
+      gameState.viewPanX = 0;
+      gameState.viewPanY = 0;
+      gameState.lastResult = null;
+
+      renderGame();
+    }
+
+    function scoreGameGuess(guessCm, actualCm) {
+      const diff = Math.round((guessCm - actualCm) * 10) / 10;
+      const absDiff = Math.abs(diff);
+      const score = absDiff <= 0.5 ? 100 : Math.max(0, Math.round(100 - absDiff * 4));
+
+      let grade = "MISS";
+      let cls = "grade-miss";
+      if (score >= 98) { grade = "PERFECT"; cls = "grade-perfect"; }
+      else if (score >= 85) { grade = "GREAT"; cls = "grade-great"; }
+      else if (score >= 65) { grade = "GOOD"; cls = "grade-good"; }
+
+      return { diff, absDiff, score, grade, cls };
+    }
+
+    function submitGameGuess() {
+      if (gameState.phase !== "playing") return;
+      const res = scoreGameGuess(gameState.guessCm, gameState.target.height);
+      gameState.totalScore += res.score;
+      gameState.lastResult = res;
+      gameState.phase = "revealed";
+
+      gameState.history.push({
+        round: gameState.round,
+        fixed: gameState.fixed,
+        target: gameState.target,
+        guessCm: gameState.guessCm,
+        ...res,
+      });
+
+      renderGame();
+    }
+
+    function proceedAfterReveal() {
+      if (gameState.phase !== "revealed") return;
+      if (gameState.mode === "challenge" && gameState.round >= CHALLENGE_ROUNDS) {
+        gameState.phase = "summary";
+        const isNewBest = saveBestScore(gameState.difficulty, gameState.totalScore);
+        renderGameSummary(isNewBest);
+      } else {
+        nextGameRound();
+      }
+    }
+
+    function setGameGuessCm(nextCm) {
+      if (gameState.phase !== "playing") return;
+      const clamped = Math.min(gameState.maxGuessCm, Math.max(gameState.minGuessCm, Math.round(nextCm * 2) / 2));
+      if (clamped === gameState.guessCm) return;
+      gameState.guessCm = clamped;
+      updateGameTargetPosition();
+    }
+
+    function updateGameTargetPosition() {
+      const target = gameState.target;
+      if (!target) return;
+      const bounds = getBounds(target);
+      const span = Math.max(0.05, bounds.bottom - bounds.top);
+      const exactPx = gameState.guessCm * gameState.pxPerCm;
+      const imgH = exactPx / span;
+      const imgBottom = -((1 - bounds.bottom) * imgH);
+
+      const img = $("gameTargetImg");
+      const handle = $("gameDragHandle");
+      if (img) {
+        img.style.height = `${imgH}px`;
+        img.style.bottom = `${imgBottom}px`;
+      }
+      if (handle) {
+        handle.style.bottom = `${exactPx}px`;
+      }
+    }
+
+    /* 캐릭터 좌우 이동 전용 드래그 */
+    function bindGameMoveX(el, which) {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        el.setPointerCapture(e.pointerId);
+        const startClientX = e.clientX;
+        const startX = which === "fixed" ? gameState.fixedX : gameState.targetX;
+
+        const onMove = (ev) => {
+          const dxWorld = (ev.clientX - startClientX) / gameState.viewZoom;
+          const nextX = clampCharX(startX + dxWorld);
+          if (which === "fixed") gameState.fixedX = nextX;
+          else gameState.targetX = nextX;
+          updateGameSlots();
+        };
+        const onUp = () => {
+          el.removeEventListener("pointermove", onMove);
+          el.removeEventListener("pointerup", onUp);
+          el.removeEventListener("pointercancel", onUp);
+        };
+        el.addEventListener("pointermove", onMove);
+        el.addEventListener("pointerup", onUp);
+        el.addEventListener("pointercancel", onUp);
+      });
+    }
+
+    /* 상단 크기 조절 핸들 전용 드래그 */
+    function bindGameResizeOnly(el) {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || gameState.phase !== "playing") return;
+        e.preventDefault();
+        e.stopPropagation();
+        el.setPointerCapture(e.pointerId);
+        const startY = e.clientY;
+        const startCm = gameState.guessCm;
+
+        const onMove = (ev) => {
+          const deltaWorldY = (startY - ev.clientY) / gameState.viewZoom;
+          setGameGuessCm(startCm + deltaWorldY / gameState.pxPerCm);
+        };
+        const onUp = () => {
+          el.removeEventListener("pointermove", onMove);
+          el.removeEventListener("pointerup", onUp);
+          el.removeEventListener("pointercancel", onUp);
+        };
+        el.addEventListener("pointermove", onMove);
+        el.addEventListener("pointerup", onUp);
+        el.addEventListener("pointercancel", onUp);
+      });
+    }
+
+    /* 조절 대상 캐릭터 본체 드래그: 방향에 따라 좌우 이동 / 상하 크기 조절 자동 잠금 */
+    function bindGameTargetBodyDrag(el) {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || gameState.phase !== "playing") return;
+        e.preventDefault();
+        e.stopPropagation();
+        el.setPointerCapture(e.pointerId);
+
+        const startClientX = e.clientX;
+        const startClientY = e.clientY;
+        const startX = gameState.targetX;
+        const startCm = gameState.guessCm;
+        let mode = e.shiftKey ? "moveX" : null;
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startClientX;
+          const dy = ev.clientY - startClientY;
+
+          if (!mode) {
+            if (Math.hypot(dx, dy) < 5) return;
+            mode = Math.abs(dx) > Math.abs(dy) * 1.15 ? "moveX" : "resize";
+            el.style.cursor = mode === "moveX" ? "ew-resize" : "ns-resize";
+          }
+
+          if (mode === "moveX") {
+            gameState.targetX = clampCharX(startX + dx / gameState.viewZoom);
+            updateGameSlots();
+          } else {
+            const deltaWorldY = (startClientY - ev.clientY) / gameState.viewZoom;
+            setGameGuessCm(startCm + deltaWorldY / gameState.pxPerCm);
+          }
+        };
+        const onUp = () => {
+          el.style.cursor = "";
+          el.removeEventListener("pointermove", onMove);
+          el.removeEventListener("pointerup", onUp);
+          el.removeEventListener("pointercancel", onUp);
+        };
+        el.addEventListener("pointermove", onMove);
+        el.addEventListener("pointerup", onUp);
+        el.addEventListener("pointercancel", onUp);
+      });
+    }
+
+    function renderGameGridLines(visible) {
+      const grid = $("gameGridLines");
+      grid.innerHTML = "";
+      grid.style.opacity = visible ? "1" : "0";
+      if (!visible) return;
+
+      for (let cm = 10; cm <= 260; cm += 10) {
+        const bottomPx = cm * gameState.pxPerCm;
+        const isMajor = cm % 20 === 0;
+        const line = document.createElement("div");
+        line.className = "grid-line" + (isMajor ? " major" : "");
+        line.style.bottom = `${bottomPx}px`;
+        grid.appendChild(line);
+      }
+    }
+
+    function renderGameRulerAxis() {
+      const axis = $("gameRulerAxis");
+      axis.innerHTML = "";
+      const visible = gameState.phase === "revealed";
+      axis.style.opacity = visible ? "1" : "0";
+      if (!visible) return;
+
+      const outerH = $("gameStageOuter").clientHeight || 600;
+      const step = gameState.viewZoom >= 1.7 ? 10 : 20;
+
+      for (let cm = 0; cm <= 260; cm += step) {
+        const worldY = GAME_FLOOR_Y - cm * gameState.pxPerCm;
+        const screenY = gameState.viewPanY + worldY * gameState.viewZoom;
+        if (screenY < 8 || screenY > outerH - 8) continue;
+
+        const label = document.createElement("div");
+        label.className = "axis-label" + (cm === 0 ? " zero" : "");
+        label.style.top = `${screenY}px`;
+        label.textContent = `${cm}cm`;
+        axis.appendChild(label);
+      }
+    }
+
+    function renderGameHud() {
+      const hud = $("gameHud");
+      const best = loadBestScores()[gameState.difficulty] || 0;
+      const poolLen = getGamePool().length;
+      if (gameState.mode === "challenge") {
+        hud.innerHTML = `
+          <span>라운드: <strong>${gameState.round} / ${CHALLENGE_ROUNDS}</strong></span>
+          <span>현재 점수: <strong>${gameState.totalScore}점</strong></span>
+          <span>출제 풀: <strong>${poolLen}명</strong></span>
+          <span>최고 기록 (${gameState.difficulty === "normal" ? "노말" : "이지"}): <strong>${best} / ${CHALLENGE_ROUNDS * 100}점</strong></span>
+        `;
+      } else {
+        const avg = gameState.history.length
+          ? (gameState.totalScore / gameState.history.length).toFixed(1)
+          : "-";
+        hud.innerHTML = `
+          <span>진행 라운드: <strong>${gameState.round}</strong></span>
+          <span>누적 점수: <strong>${gameState.totalScore}점</strong></span>
+          <span>평균 점수: <strong>${avg}점</strong></span>
+          <span>출제 풀: <strong>${poolLen}명</strong></span>
+        `;
+      }
+    }
+
+    function renderGame() {
+      updateGameCalCount();
+      renderGameHud();
+      const isRevealed = gameState.phase === "revealed";
+      renderGameGridLines(isRevealed);
+
+      const row = $("gameDuelRow");
+      row.innerHTML = "";
+      if (!gameState.fixed || !gameState.target) return;
+
+      const fixed = gameState.fixed;
+      const target = gameState.target;
+      const pxPerCm = gameState.pxPerCm;
+
+      // 1. 왼쪽: 고정 기준 학생 (좌우 이동 가능)
+      const fBounds = getBounds(fixed);
+      const fSpan = Math.max(0.05, fBounds.bottom - fBounds.top);
+      const fExactPx = fixed.height * pxPerCm;
+      const fImgH = fExactPx / fSpan;
+      const fImgBottom = -((1 - fBounds.bottom) * fImgH);
+
+      const fixedSlot = document.createElement("div");
+      fixedSlot.id = "gameFixedSlot";
+      fixedSlot.className = "game-slot";
+
+      const fImg = document.createElement("img");
+      fImg.className = "game-img movable-x";
+      fImg.src = fixed.portrait;
+      fImg.alt = fixed.name;
+      fImg.title = "좌우로 드래그해 위치 이동";
+      fImg.style.height = `${fImgH}px`;
+      fImg.style.width = "auto";
+      fImg.style.bottom = `${fImgBottom}px`;
+      fImg.onerror = () => { fImg.src = fixed.icon; };
+      bindGameMoveX(fImg, "fixed");
+      fixedSlot.appendChild(fImg);
+
+      const fMarker = document.createElement("div");
+      fMarker.className = "head-marker";
+      fMarker.style.bottom = `${fExactPx}px`;
+      const fixedTagText = (isRevealed || gameState.difficulty === "easy")
+        ? `${fixed.height}cm`
+        : "기준 ???cm";
+      fMarker.innerHTML = `<div class="head-tag">${fixedTagText}</div><div class="head-tick"></div>`;
+      fixedSlot.appendChild(fMarker);
+
+      const fLabel = document.createElement("div");
+      fLabel.className = "char-label game-label-drag";
+      fLabel.title = "좌우로 드래그해 위치 이동";
+      fLabel.innerHTML = `
+        <div><span class="game-role-badge">↔ 고정 기준</span></div>
+        <div class="char-name">${fixed.name}</div>
+        <div class="char-sub">${fixed.school}</div>
+      `;
+      bindGameMoveX(fLabel, "fixed");
+      fixedSlot.appendChild(fLabel);
+      row.appendChild(fixedSlot);
+
+      // 2. 오른쪽: 크기 조절 대상 학생 (좌우 이동 + 상하 크기 조절)
+      const tBounds = getBounds(target);
+      const tSpan = Math.max(0.05, tBounds.bottom - tBounds.top);
+      const gExactPx = gameState.guessCm * pxPerCm;
+      const gImgH = gExactPx / tSpan;
+      const gImgBottom = -((1 - tBounds.bottom) * gImgH);
+
+      const targetSlot = document.createElement("div");
+      targetSlot.id = "gameTargetSlot";
+      targetSlot.className = "game-slot";
+
+      if (!isRevealed) {
+        const tImg = document.createElement("img");
+        tImg.id = "gameTargetImg";
+        tImg.className = "game-img draggable";
+        tImg.src = target.portrait;
+        tImg.alt = target.name;
+        tImg.title = "위아래 드래그: 크기 조절 / 좌우 드래그: 위치 이동";
+        tImg.style.height = `${gImgH}px`;
+        tImg.style.width = "auto";
+        tImg.style.bottom = `${gImgBottom}px`;
+        tImg.onerror = () => { tImg.src = target.icon; };
+        bindGameTargetBodyDrag(tImg);
+        targetSlot.appendChild(tImg);
+
+        const handle = document.createElement("div");
+        handle.id = "gameDragHandle";
+        handle.className = "game-drag-handle";
+        handle.style.bottom = `${gExactPx}px`;
+        handle.innerHTML = `<div class="game-drag-pill">↕ 크기 조절</div><div class="game-drag-bar"></div>`;
+        bindGameResizeOnly(handle);
+        targetSlot.appendChild(handle);
+      } else {
+        const ghostImg = document.createElement("img");
+        ghostImg.className = "game-img ghost";
+        ghostImg.src = target.portrait;
+        ghostImg.alt = `${target.name} (내 예상)`;
+        ghostImg.style.height = `${gImgH}px`;
+        ghostImg.style.width = "auto";
+        ghostImg.style.bottom = `${gImgBottom}px`;
+        ghostImg.onerror = () => { ghostImg.src = target.icon; };
+        targetSlot.appendChild(ghostImg);
+
+        const aExactPx = target.height * pxPerCm;
+        const aImgH = aExactPx / tSpan;
+        const aImgBottom = -((1 - tBounds.bottom) * aImgH);
+
+        const actualImg = document.createElement("img");
+        actualImg.className = "game-img actual";
+        actualImg.src = target.portrait;
+        actualImg.alt = target.name;
+        actualImg.title = "좌우로 드래그해 위치 이동";
+        actualImg.style.height = `${aImgH}px`;
+        actualImg.style.width = "auto";
+        actualImg.style.bottom = `${aImgBottom}px`;
+        actualImg.onerror = () => { actualImg.src = target.icon; };
+        bindGameMoveX(actualImg, "target");
+        targetSlot.appendChild(actualImg);
+
+        const guessLine = document.createElement("div");
+        guessLine.className = "game-guess-line";
+        guessLine.style.bottom = `${gExactPx}px`;
+        guessLine.innerHTML = `<span class="game-guess-pill">예상 ${formatCm(gameState.guessCm)}cm</span>`;
+        targetSlot.appendChild(guessLine);
+
+        const actualLine = document.createElement("div");
+        actualLine.className = "game-actual-line";
+        actualLine.style.bottom = `${aExactPx}px`;
+        actualLine.innerHTML = `<span class="game-actual-pill">실제 ${target.height}cm</span>`;
+        targetSlot.appendChild(actualLine);
+      }
+
+      const tLabel = document.createElement("div");
+      tLabel.className = "char-label game-label-drag";
+      tLabel.title = "좌우로 드래그해 위치 이동";
+      tLabel.innerHTML = `
+        <div><span class="game-role-badge target">↔ 크기 조절</span></div>
+        <div class="char-name">${target.name}</div>
+        <div class="char-sub">${target.school}</div>
+      `;
+      bindGameMoveX(tLabel, "target");
+      targetSlot.appendChild(tLabel);
+      row.appendChild(targetSlot);
+
+      updateGameSlots();
+      updateGameCamera();
+
+      $("gameControlsPlaying").classList.toggle("hidden", isRevealed);
+      $("gameControlsRevealed").classList.toggle("hidden", !isRevealed);
+
+      if (!isRevealed) {
+        $("gamePromptArea").innerHTML =
+          `<strong>${target.name}</strong>을(를) <strong>위아래로 드래그</strong>해 크기를 맞추고, 두 학생을 <strong>좌우로 드래그</strong>해 가까이 비교해 보세요. (휠: 확대/축소 · 배경/우클릭 드래그: 화면 이동)`;
+      } else {
+        const r = gameState.lastResult;
+        const sign = r.diff > 0 ? "+" : "";
+        const diffText = r.absDiff === 0 ? "정확히 일치!" : `오차 ${sign}${formatCm(r.diff)}cm`;
+        $("gamePromptArea").innerHTML = `
+          <div class="row" style="gap:10px;">
+            <span class="grade-badge ${r.cls}">${r.grade}</span>
+            <strong style="font-size:1rem;">+${r.score}점</strong>
+            <span>${diffText}</span>
+            <span style="color:var(--muted);">(${fixed.name} ${fixed.height}cm · ${target.name} 실제 ${target.height}cm / 내 예상 ${formatCm(gameState.guessCm)}cm)</span>
+          </div>
+        `;
+        const isLast = gameState.mode === "challenge" && gameState.round >= CHALLENGE_ROUNDS;
+        $("btnGameNext").textContent = isLast ? "최종 결과 보기 (Space)" : "다음 라운드 (Space)";
+      }
+    }
+
+    function renderGameSummary(isNewBest) {
+      $("gamePlayArea").classList.add("hidden");
+      $("gameSummaryCard").classList.remove("hidden");
+      renderGameHud();
+
+      const total = gameState.totalScore;
+      const maxTotal = CHALLENGE_ROUNDS * 100;
+      const best = loadBestScores()[gameState.difficulty] || total;
+      const avgErr = (
+        gameState.history.reduce((s, h) => s + h.absDiff, 0) / Math.max(1, gameState.history.length)
+      ).toFixed(1);
+
+      $("gameSummaryStats").innerHTML = `
+        <div class="summary-stat">
+          <div class="lbl">최종 점수 ${isNewBest ? "🎉 신기록!" : ""}</div>
+          <div class="val" style="color:var(--accent);">${total} / ${maxTotal}</div>
+        </div>
+        <div class="summary-stat">
+          <div class="lbl">평균 오차</div>
+          <div class="val">${avgErr}cm</div>
+        </div>
+        <div class="summary-stat">
+          <div class="lbl">최고 기록 (${gameState.difficulty === "normal" ? "노말" : "이지"})</div>
+          <div class="val">${best}점</div>
+        </div>
+      `;
+
+      const list = $("gameSummaryHistory");
+      list.innerHTML = "";
+      gameState.history.forEach((h) => {
+        const sign = h.diff > 0 ? "+" : "";
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.innerHTML = `
+          <div class="history-pair">
+            <strong style="color:var(--muted); width:24px;">#${h.round}</strong>
+            <img src="${h.fixed.icon}" alt="${h.fixed.name}" />
+            <span><strong>${h.fixed.name}</strong> (${h.fixed.height}cm)</span>
+            <span style="color:var(--muted);">vs</span>
+            <img src="${h.target.icon}" alt="${h.target.name}" />
+            <span><strong>${h.target.name}</strong> (실제 ${h.target.height}cm)</span>
+          </div>
+          <div class="row" style="gap:10px;">
+            <span style="color:var(--muted);">내 예상 ${formatCm(h.guessCm)}cm (${sign}${formatCm(h.diff)}cm)</span>
+            <span class="grade-badge ${h.cls}">${h.grade}</span>
+            <strong>${h.score}점</strong>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    /* ================= 공통 아이템 · 피커 · 그룹 ================= */
     function moveItem(index, delta) {
       const next = index + delta;
       if (next < 0 || next >= selectedItems.length) return;
@@ -1844,6 +3028,26 @@
       });
     }
 
+    function switchMainTab(targetTab) {
+      activeMainTab = targetTab;
+      $("mainTabSeg").querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === targetTab);
+      });
+      ["mugshot", "group", "game"].forEach((t) => {
+        $(`tab-${t}`).classList.toggle("hidden", t !== targetTab);
+      });
+      if (targetTab === "mugshot") {
+        renderStage();
+      } else if (targetTab === "game") {
+        updateGameSchoolUI();
+        if (gameState.phase === "idle" || gameState.phase === "empty") {
+          startNewGame();
+        } else {
+          updateGameCamera();
+        }
+      }
+    }
+
     function renderAll() {
       renderStage();
       renderStudentPicker();
@@ -1853,14 +3057,7 @@
 
     function bindEvents() {
       $("mainTabSeg").querySelectorAll("button").forEach((btn) => {
-        btn.onclick = () => {
-          $("mainTabSeg").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const t = btn.dataset.tab;
-          $("tab-mugshot").classList.toggle("hidden", t !== "mugshot");
-          $("tab-group").classList.toggle("hidden", t !== "group");
-          if (t === "mugshot") renderStage();
-        };
+        btn.onclick = () => switchMainTab(btn.dataset.tab);
       });
 
       $("btnTheme").onclick = () => {
@@ -1886,7 +3083,6 @@
         renderStage();
       });
 
-      // 내 키 실루엣 빠른 추가 & 실시간 키 조절
       $("btnToggleSelf").onclick = toggleSelfSilhouette;
       $("myHeightInput").addEventListener("input", () => {
         const raw = parseFloat($("myHeightInput").value);
@@ -1987,6 +3183,200 @@
         }
       };
 
+      /* ================= 미니게임 이벤트 ================= */
+      $("gameModeSeg").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          $("gameModeSeg").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          gameState.mode = btn.dataset.mode;
+          startNewGame();
+        };
+      });
+      $("gameDiffSeg").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          $("gameDiffSeg").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          gameState.difficulty = btn.dataset.diff;
+          startNewGame();
+        };
+      });
+      $("gameCalOnly").addEventListener("change", (e) => {
+        gameState.calOnly = e.target.checked;
+        startNewGame();
+      });
+
+      // 학원 필터 패널 토글 및 퀵 선택 버튼
+      $("btnGameSchoolFilter").onclick = () => {
+        $("gameSchoolPanel").classList.toggle("hidden");
+        updateGameSchoolUI();
+      };
+      $("btnSchoolNoCollab").onclick = () => {
+        gameState.selectedSchools = new Set(ALL_SCHOOLS.filter((s) => s !== "콜라보"));
+        updateGameSchoolUI();
+        startNewGame();
+      };
+      $("btnSchoolAll").onclick = () => {
+        gameState.selectedSchools = new Set(ALL_SCHOOLS);
+        updateGameSchoolUI();
+        startNewGame();
+      };
+      $("btnSchoolNone").onclick = () => {
+        gameState.selectedSchools = new Set();
+        updateGameSchoolUI();
+        startNewGame();
+      };
+
+      $("btnGameRestart").onclick = startNewGame;
+      $("btnGamePlayAgain").onclick = startNewGame;
+      $("btnGameSubmit").onclick = submitGameGuess;
+      $("btnGameNext").onclick = proceedAfterReveal;
+      $("btnGameCompare").onclick = () => {
+        if (!gameState.fixed || !gameState.target) return;
+        selectedItems = [
+          { ...gameState.fixed, kind: "student", zOrder: 1 },
+          { ...gameState.target, kind: "student", zOrder: 2 },
+        ];
+        renderAll();
+        switchMainTab("mugshot");
+      };
+
+      // 스테이지 플로팅 도구 (확대/축소, 붙이기, 앞/뒤, 초기화)
+      $("btnGameZoomOut").onclick = () => zoomGameCenter(1 / 1.2);
+      $("btnGameZoomIn").onclick = () => zoomGameCenter(1.2);
+      $("btnGameZoomReset").onclick = () => resetGameCamera(false);
+      $("btnGameResetView").onclick = () => resetGameCamera(true);
+      $("btnGameSwapLayer").onclick = () => {
+        gameState.targetOnTop = !gameState.targetOnTop;
+        updateGameSlots();
+      };
+      $("btnGameBringClose").onclick = () => {
+        const dist = Math.abs(gameState.targetX - gameState.fixedX);
+        if (dist > 60) {
+          gameState.fixedX = -38;
+          gameState.targetX = 38;
+        } else if (dist > 4) {
+          gameState.fixedX = 0;
+          gameState.targetX = 0;
+        } else {
+          const spread = getDefaultGameSpread();
+          gameState.fixedX = -spread;
+          gameState.targetX = spread;
+        }
+        updateGameSlots();
+      };
+
+      // 미니게임 스테이지: 마우스 휠 확대/축소 (Shift+휠은 크기 조절)
+      const gameStageOuter = $("gameStageOuter");
+      gameStageOuter.addEventListener("wheel", (e) => {
+        if (activeMainTab !== "game" || gameState.phase === "summary") return;
+        e.preventDefault();
+        if (e.shiftKey && gameState.phase === "playing") {
+          setGameGuessCm(gameState.guessCm + (e.deltaY < 0 ? 1 : -1));
+          return;
+        }
+        const rect = gameStageOuter.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        zoomGameAt(mx, my, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+      }, { passive: false });
+
+      // 미니게임 스테이지: 배경 좌클릭 또는 우클릭/휠클릭 드래그로 화면 이동(팬)
+      gameStageOuter.addEventListener("contextmenu", (e) => e.preventDefault());
+      gameStageOuter.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".game-floating-tools")) return;
+        const isAuxPan = e.button === 1 || e.button === 2;
+        const isBgPan = e.button === 0;
+        if (!isAuxPan && !isBgPan) return;
+
+        e.preventDefault();
+        gameStageOuter.setPointerCapture(e.pointerId);
+        gameStageOuter.classList.add("panning");
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origPanX = gameState.viewPanX;
+        const origPanY = gameState.viewPanY;
+
+        const onMove = (ev) => {
+          gameState.viewPanX = origPanX + (ev.clientX - startX);
+          gameState.viewPanY = origPanY + (ev.clientY - startY);
+          updateGameCamera();
+        };
+        const onUp = () => {
+          gameStageOuter.classList.remove("panning");
+          gameStageOuter.removeEventListener("pointermove", onMove);
+          gameStageOuter.removeEventListener("pointerup", onUp);
+          gameStageOuter.removeEventListener("pointercancel", onUp);
+        };
+        gameStageOuter.addEventListener("pointermove", onMove);
+        gameStageOuter.addEventListener("pointerup", onUp);
+        gameStageOuter.addEventListener("pointercancel", onUp);
+      });
+
+      gameStageOuter.addEventListener("dblclick", (e) => {
+        if (e.target.closest(".game-floating-tools") || e.target.closest(".game-slot")) return;
+        resetGameCamera(false);
+      });
+
+      // 미니게임 키보드 단축키
+      window.addEventListener("keydown", (e) => {
+        if (activeMainTab !== "game") return;
+        if (!$("calModal").classList.contains("hidden")) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+
+        if (e.key === "+" || e.key === "=") {
+          e.preventDefault();
+          zoomGameCenter(1.2);
+          return;
+        }
+        if (e.key === "-" || e.key === "_") {
+          e.preventDefault();
+          zoomGameCenter(1 / 1.2);
+          return;
+        }
+        if (e.key === "0") {
+          e.preventDefault();
+          resetGameCamera(false);
+          return;
+        }
+
+        if (gameState.phase === "playing" || gameState.phase === "revealed") {
+          const moveStep = e.shiftKey ? 40 : 15;
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            gameState.targetX = clampCharX(gameState.targetX - moveStep);
+            updateGameSlots();
+            return;
+          }
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            gameState.targetX = clampCharX(gameState.targetX + moveStep);
+            updateGameSlots();
+            return;
+          }
+        }
+
+        if (gameState.phase === "playing") {
+          const step = e.shiftKey ? 2 : 0.5;
+          if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setGameGuessCm(gameState.guessCm + step);
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setGameGuessCm(gameState.guessCm - step);
+          } else if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            submitGameGuess();
+          }
+        } else if (gameState.phase === "revealed") {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            proceedAfterReveal();
+          }
+        }
+      });
+
+      /* 보정 모달 이벤트 */
       setupCalDrag($("calLineTop"), "top");
       setupCalDrag($("calLineBottom"), "bottom");
 
@@ -2013,6 +3403,7 @@
         const b = getBounds(activeCalTarget);
         calDraft = { top: b.top, bottom: b.bottom };
         updateCalUI();
+        updateGameSchoolUI();
         renderStage();
       };
 
@@ -2025,6 +3416,7 @@
         };
         saveLocalCalibrations();
         closeCal();
+        updateGameSchoolUI();
         renderStage();
       };
 
@@ -2050,6 +3442,7 @@
               localCalibrations[k] = { ...v, updatedAt: v.updatedAt || now };
             });
             saveLocalCalibrations();
+            updateGameSchoolUI();
             renderStage();
             alert("보정 데이터를 불러왔습니다.");
           } catch {
@@ -2061,7 +3454,8 @@
       };
 
       window.addEventListener("resize", () => {
-        if (selectedItems.length > 0) renderStage();
+        if (activeMainTab === "mugshot" && selectedItems.length > 0) renderStage();
+        if (activeMainTab === "game") updateGameCamera();
       });
     }
 
